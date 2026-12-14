@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphics and Sound Quiz</title>
+<style>
+    body{font:16px system-ui;background:#eef4fb;color:#173252;margin:0}
+    main{max-width:1050px;margin:auto;padding:22px}section{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 2px 10px #ccd8e8}
+    h1{color:#164a83}
+    button,select,input{font:inherit;padding:9px;border:1px solid #aabed3;border-radius:7px}button{background:#2378c8;color:white;cursor:pointer;border:0;margin:4px}.settings{background:#87c9f2;color:#123b60}
+    label{display:inline-block;margin:8px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.fields 
+    label{display:flex;flex-direction:column;font-weight:600}.fields 
+    input{max-width:180px}.hint{font-size:13px;font-weight:400;color:#52647a;margin-top:3px}.art{overflow-x:auto;padding:12px;background:#f5f9ff;border-radius:10px}canvas{max-width:100%;height:auto}.feedback{font-weight:600;margin:8px}.good{color:#167344}.bad{color:#ad3535}
+    small{color:#52647a}
+    #results{white-space:pre-wrap;overflow-wrap:anywhere}.hide{display:none}
+    /* Logic 1 shared styling */
+    :root{font-family:system-ui,Arial,sans-serif;color:#21364f;background:#f2f5fa}*{box-sizing:border-box}body{background:#f2f5fa;color:#21364f}
+    main{max-width:1150px;padding:22px}header{background:#193d6b;color:white;border-radius:14px;padding:25px}
+    header h1{color:white;margin:0 0 6px}
+    header p{margin:0}section{border-radius:12px;padding:22px;margin:17px 0;box-shadow:0 3px 14px #183c6412}
+    .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .category{border:1px solid #cbd8e9;border-radius:9px;padding:13px;display:flex;align-items:center;gap:9px;cursor:pointer;margin:0}
+    .category:has(input:checked){background:#eaf3ff;border-color:#387ac0}
+    .category input{width:18px;height:18px}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .grow{flex:1}
+    button{background:#205ea5;border-radius:8px;padding:11px 16px;font-weight:650}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .settings{background:#e6edf7;color:#193c69}
+    .muted{color:#63758b;font-size:.91rem}
+    .notice{background:#fff1d0;border-radius:8px;padding:12px;margin:12px 0}
+    .hide{display:none!important}.card{border:1px solid #d6e1ee;border-radius:11px;box-shadow:none}
+    .feedback{padding:8px;border-radius:6px}
+    #results{background:#eaf3ff;border:1px solid #bfd5ef;border-radius:9px;padding:15px;max-height:290px;overflow:auto;line-height:1.55}
+    #score{font-size:1.4rem}.fields 
+    label{margin:5px}.art{background:white}@media(max-width:720px){main{padding:12px}section{padding:15px}
+    .categories{grid-template-columns:1fr}}
+</style>
+<main>
+    <header>
+        <h1>Data Representation: Graphics &amp; Sound</h1>
+        <p>Bitmap graphics, digital sound and file size calculations</p>
+    </header>
+    <section id="settings">
+        <h2>Question categories</h2>
+        <div class="categories">
+            <label class="category"><input type="checkbox" id="graphics"> Graphics</label>
+            <label class="category"><input type="checkbox" id="sound"> Sound</label>
+        </div>
+        <div id="locked" class="notice hide">Settings from this link are locked. Click Unlock to change them.</div>
+        <div class="row">
+            <label>Difficulty 
+                <select id="difficulty">
+                    <option value="basic">Basic</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </label>
+            <label>Questions<input id="count" type="number" min="1" max="30" value="5" style="width:70px"></label>
+            <button class="settings hide" id="unlock" type="button">Unlock</button>
+            <button class="grow" id="start" disabled>Start quiz</button>
+        </div>
+        <p class="muted">Direct link example: ?type=10&amp;n=5&amp;diff=basic (Graphics, Sound).</p>
+        <small>Assumptions: minimum whole-number bits per pixel; mono, uncompressed sound. Byte answers may be fractional.</small>
+        <p id="selectNotice" role="alert" style="color:#b42318;font-weight:650">Select at least one conversion type to start the quiz.</p>
+    </section>
+    <section id="quiz" class="hide">
+        <h2>Questions</h2>
+        <div id="questions"></div>
+        <div id="actions" class="hide">
+            <button id="mark">Mark my answers</button>
+            <button class="settings" id="new">Change settings / New quiz</button>
+        </div>
+        <div id="resultPanel" class="hide">
+            <h2>Quiz results</h2>
+            <h2 id="score"></h2>
+            <p>Copy the summary below into OneNote as evidence of your work.</p>
+            <pre id="results"></pre>
+            <button id="copy">Copy summary</button>
+            <button class="settings" id="select">Select summary</button>
+            <button class="settings" id="again">Try another quiz</button>
+            <button class="settings" id="newResults">Change settings / New quiz</button>
+        </div>
+    </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let items=[];const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(6));const colors=['#000000','#888888','#ffffff','#1565c0','#e53935','#ffdf30','#2e9d48','#795548'];function shuffle(a){for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}function drawGraphic(c,q){let ctx=c.getContext('2d'),s=42;c.width=q.side*s;c.height=q.side*s;for(let y=0;y<q.side;y++)for(let x=0;x<q.side;x++){ctx.fillStyle=colors[q.grid[y*q.side+x]];ctx.fillRect(x*s,y*s,s,s);ctx.strokeStyle='#b2bcc7';ctx.lineWidth=1;ctx.strokeRect(x*s+.5,y*s+.5,s-1,s-1)}}
+function drawSound(c,q){let w=820,h=310,ctx=c.getContext('2d');c.width=w;c.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);let l=75,r=18,t=24,b=50,ww=w-l-r,hh=h-t-b,levels=2**q.depth;ctx.font='13px system-ui';ctx.textAlign='right';ctx.fillStyle='#234';for(let i=0;i<levels;i++){let y=t+hh*i/(levels-1);ctx.strokeStyle='#e0e7f0';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();ctx.fillText(String(levels-1-i),l-10,y+4)}ctx.textAlign='center';for(let s=0;s<=q.seconds;s++){let x=l+ww*s/q.seconds;ctx.strokeStyle='#9bb4d0';ctx.beginPath();ctx.moveTo(x,t);ctx.lineTo(x,t+hh);ctx.stroke();ctx.fillStyle='#234';ctx.fillText(s+' s',x,t+hh+22)}for(let i=0;i<=q.samples;i++){let x=l+ww*i/q.samples;ctx.strokeStyle='#d0dbe8';ctx.beginPath();ctx.moveTo(x,t);ctx.lineTo(x,t+hh);ctx.stroke()}ctx.strokeStyle='#1567ad';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<q.samples;i++){let x=l+ww*(i+.5)/q.samples,y=t+hh*(levels-1-q.values[i])/(levels-1);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();for(let i=0;i<q.samples;i++){let x=l+ww*(i+.5)/q.samples,y=t+hh*(levels-1-q.values[i])/(levels-1);ctx.fillStyle='#1567ad';ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill()}ctx.save();ctx.translate(15,t+hh/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#234';ctx.fillText('Amplitude',0,0);ctx.restore();ctx.fillText('Time (seconds); vertical divisions show samples',w/2,h-5)}
+function make(type,d){if(type==='graphics'){let ranges={basic:{side:[3,4],colours:[2,2]},intermediate:{side:[4,6],colours:[3,4]},advanced:{side:[6,8],colours:[5,8]}},range=ranges[d],side=rnd(...range.side),n=rnd(...range.colours),depth=Math.ceil(Math.log2(n)),grid=Array.from({length:side*side},(_,i)=>i<n?i:rnd(0,n-1));shuffle(grid);return{type,side,n,depth,grid,answers:[side*side,n,depth,side*side*depth,...(d==='basic'?[]:[side*side*depth/8])],labels:['How many pixels?','How many colours?','How many bits per pixel?','Total size in bits?',...(d==='basic'?[]:['Total size in bytes?'])],hints:{0:'resolution',1:'colours',2:'colour depth',3:'size'}}}let ranges={basic:{depth:[2,2],rate:[2,4],seconds:[2,4]},intermediate:{depth:[2,3],rate:[4,6],seconds:[4,7]},advanced:{depth:[3,4],rate:[6,8],seconds:[7,10]}},range=ranges[d],depth,rate,seconds;do{depth=rnd(...range.depth);rate=rnd(...range.rate);seconds=rnd(...range.seconds)}while((d==='intermediate'&&depth*rate*seconds<=32)||(d==='advanced'&&depth*rate*seconds<=126));let samples=rate*seconds,values=Array.from({length:samples},(_,i)=>Math.max(0,Math.min(2**depth-1,Math.round((2**depth-1)/2+(2**depth-1)*.36*Math.sin(i*.65)+rnd(-1,1))))),bits=depth*samples;return{type,depth,rate,seconds,samples,values,answers:[depth,rate,seconds,bits],labels:['Sample Resolution?','What is the sample rate?','How many seconds?','Total size in bits?'],hints:{0:'Bit depth',1:'samples/second',2:'-',3:'-'}}}
+function start(){let types=[];if($('graphics').checked)types.push('graphics');if($('sound').checked)types.push('sound');if(!types.length){alert('Select at least one category.');return}let n=Math.max(1,Math.min(30,parseInt($('count').value)||5)),d=$('difficulty').value;items=Array.from({length:n},(_,i)=>make(types[i%types.length],d));shuffle(items);$('questions').replaceChildren();items.forEach((q,i)=>{let card=document.createElement('section'),title=document.createElement('h2');title.textContent=`Question ${i+1}: ${q.type==='graphics'?'Bitmap graphics':'Digital sound'}`;card.append(title);let info=document.createElement('p');info.textContent=q.type==='graphics'?`This image uses ${q.n} different colours. Assume the smallest fixed number of bits needed to represent all colours.`:'The vertical scale shows quantisation levels. Each small vertical division is one sample; the larger divisions mark seconds.';if(q.type==='graphics')info.textContent='Assume the smallest fixed number of bits needed to represent the colours.';card.append(info);let art=document.createElement('div');art.className='art';let canvas=document.createElement('canvas');art.append(canvas);card.append(art);let fields=document.createElement('div');fields.className='fields';q.labels.forEach((label,j)=>{let el=document.createElement('label');el.textContent=label;let inp=document.createElement('input');inp.type='number';inp.step='any';inp.id=`q${i}a${j}`;inp.placeholder='Your answer';el.append(inp);if(q.hints&&q.hints[j]){let hint=document.createElement('span');hint.className='hint';hint.textContent=q.hints[j];el.append(hint)}let fb=document.createElement('span');fb.className='feedback';fb.id=`f${i}a${j}`;el.append(fb);fields.append(el)});card.append(fields);$('questions').append(card);q.type==='graphics'?drawGraphic(canvas,q):drawSound(canvas,q)});$('settings').classList.add('hide');$('quiz').classList.remove('hide');$('actions').classList.remove('hide');$('resultPanel').classList.add('hide');$('mark').disabled=false;window.scrollTo({top:0,behavior:'smooth'})}
+function mark(){let correct=0,total=0,lines=['Data Representation: Graphics & Sound','Difficulty: '+$('difficulty').value,''];items.forEach((q,i)=>{lines.push(`Question ${i+1} (${q.type})`);q.answers.forEach((answer,j)=>{total++;let input=$(`q${i}a${j}`),v=input.value.trim(),num=Number(v),ok=v!==''&&Number.isFinite(num)&&Math.abs(num-answer)<=Math.max(1e-8,Math.abs(answer)*1e-6);if(ok)correct++;let fb=$(`f${i}a${j}`);fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'✓ Correct':`✗ Correct: ${fmt(answer)}`;input.disabled=true;lines.push(`${q.labels[j]} ${v||'(blank)'} | Correct: ${fmt(answer)} ${ok?'✓':'✗'}`)});lines.push('')});$('score').textContent=`${correct} / ${total} (${Math.round(correct/total*100)}%)`;$('results').textContent=lines.slice(0,2).join('\n')+`\nScore: ${correct}/${total}\n\n`+lines.slice(3).join('\n');$('resultPanel').classList.remove('hide');$('mark').disabled=true;$('resultPanel').scrollIntoView({behavior:'smooth'})}
+function newQuiz(){ $('quiz').classList.add('hide');$('settings').classList.remove('hide');$('questions').replaceChildren();$('actions').classList.add('hide');$('resultPanel').classList.add('hide');$('settings').scrollIntoView({behavior:'smooth'})} function updateSelection(){const chosen=$('graphics').checked||$('sound').checked;$('start').disabled=!chosen;$('selectNotice').classList.toggle('hide',chosen)}['graphics','sound'].forEach(id=>$(id).addEventListener('change',updateSelection));$('start').addEventListener('click',start);$('new').addEventListener('click',newQuiz);$('newResults').addEventListener('click',newQuiz);$('mark').addEventListener('click',mark);$('again').addEventListener('click',start);$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('results').textContent);$('copy').textContent='Copied!'}catch(e){$('select').click()}});$('select').addEventListener('click',()=>{let r=document.createRange();r.selectNodeContents($('results'));let s=window.getSelection();s.removeAllRanges();s.addRange(r)});let p=new URLSearchParams(location.search),lock=false;const mask=p.get('type');if(mask!==null&&/^[01]{2}$/.test(mask)){ $('graphics').checked=mask[0]==='1';$('sound').checked=mask[1]==='1';$('graphics').disabled=true;$('sound').disabled=true;lock=true}if(p.has('n')){let n=Number(p.get('n'));if(Number.isFinite(n))$('count').value=Math.max(1,Math.min(30,Math.floor(n)));$('count').disabled=true;lock=true}let diff=p.get('diff')||p.get('difff');if(['basic','intermediate','advanced'].includes(diff)){$('difficulty').value=diff;$('difficulty').disabled=true;lock=true}if(lock){$('locked').classList.remove('hide');$('unlock').classList.remove('hide')}$('unlock').addEventListener('click',()=>{['graphics','sound','count','difficulty'].forEach(id=>$(id).disabled=false);$('locked').classList.add('hide');$('unlock').classList.add('hide');updateSelection()});updateSelection();
+</script>
+</html>

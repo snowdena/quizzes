@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Logic 2 | Boolean Algebra and Circuit Design</title>
+    <style>
+        :root{font-family:system-ui,Arial,sans-serif;color:#21364f;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1150px;margin:auto;padding:22px}header{background:#193d6b;color:white;border-radius:14px;padding:25px}h1{margin:0 0 6px}.card{background:white;border-radius:12px;padding:22px;margin:17px 0;box-shadow:0 3px 14px #183c6412}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(1,auto);grid-auto-flow:column;gap:12px}.category{border:1px solid #cbd8e9;border-radius:9px;padding:13px;display:flex;align-items:center;gap:9px;cursor:pointer}.category:has(input:checked){background:#eaf3ff;border-color:#387ac0}.category input{width:18px;height:18px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1}button,input,select{font:inherit}button{background:#205ea5;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e6edf7;color:#193c69}input[type=number],select{padding:9px;border:1px solid #b9c8dc;border-radius:7px}.hidden{display:none!important}.notice{background:#fff1d0;border-radius:8px;padding:12px;margin:12px 0}.muted{color:#63758b;font-size:.91rem}.question{border:1px solid #d6e1ee;border-radius:11px;padding:18px;margin:15px 0}.question h3{margin:0 0 12px}.options{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.options button{background:#e9f0fa;color:#153b67;border:1px solid #aac1dc}.options button.selected{background:#1f61ac;color:white}.expression{font-size:1.35rem;font-weight:650;margin:14px 0}.over{display:inline-block;vertical-align:baseline;text-decoration:none;border-top:2px solid currentColor;padding-top:4px;line-height:1.25;white-space:nowrap}.over .over{padding-top:5px;margin-top:3px}.expression{line-height:1.9}.truth{border-collapse:collapse;margin:12px 0}.truth th,.truth td{border:1px solid #a9bad0;text-align:center;padding:8px 15px;min-width:65px}.truth th{background:#e8f0fa}.truth button{min-width:45px}.feedback{background:#eff5fc;padding:12px;border-radius:8px;margin-top:13px}.correct{border-color:#4fa777}.wrong{border-color:#db986b}.evidence{background:#eaf3ff;border:1px solid #bfd5ef;border-radius:9px;padding:15px;max-height:290px;overflow:auto;white-space:pre-wrap;user-select:text;line-height:1.55}.resultscore{font-size:1.4rem;font-weight:700;margin:4px 0 18px}.diagram{max-width:100%;overflow:auto}.diagram svg{width:490px;max-width:100%;height:auto}.diagram .gate-cover path:first-child{fill:#fff}.diagram .gate-cover circle{fill:#fff}.builder{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f0f6fd;padding:14px;border-radius:9px}.builder select{min-width:115px}.builder label{font-weight:600}.tip{font-size:.92rem;color:#536b85}@media(max-width:720px){.wrap{padding:12px}.card{padding:15px}.categories{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.truth th,.truth td{min-width:42px;padding:5px}}
+    </style>
+</head>
+
+<body>
+<main class="wrap">
+    <header>
+        <h1>Logic 2</h1>
+        <p>Boolean algebra, equivalence and circuit design</p>
+    </header>
+    <section class="card" id="settings">
+        <h2>Question categories</h2>
+        <div class="categories" id="categories"></div>
+        <div class="notice hidden" id="locked">Settings from this link are locked. Click Unlock to change them.</div>
+        <div class="row" style="margin-top:20px">
+            <label for="count">Questions</label>
+            <input type="number" id="count" min="1" max="50" value="5" style="width:80px">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="basic">Basic</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+            <button class="secondary" id="unlock">Unlock</button>
+            <button class="grow" id="start" disabled>Start quiz</button>
+        </div>
+        <p class="muted">Basic circuits: 2 gates with all six binary gate types. Intermediate circuits: 3 gates, including NAND and NOR for negated subexpressions. Advanced circuits: 4 gates. Other categories retain their existing difficulty rules.</p>
+        <p class="muted">Direct link example: ?type=100&amp;n=5&amp;diff=basic. Digits follow the categories down each column.</p>
+    </section>
+    <section class="card hidden" id="quiz">
+        <h2 id="heading">Questions</h2>
+        <div id="questions"></div>
+        <div class="row">
+            <button id="mark">Mark my answers</button>
+            <button class="secondary" id="back">Change settings/New quiz</button>
+        </div>
+        <div id="results" class="hidden"></div>
+    </section>
+</main>
+<script>
+(()=>{'use strict';const defs=[['simplify','Simplify Boolean expressions'],['tables','Expression truth tables'],['builder','Build logic circuits']];const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const checks=[];defs.forEach(([id,name])=>{const label=document.createElement('label');label.className='category';const c=document.createElement('input');c.type='checkbox';c.value=id;checks.push(c);label.append(c,document.createTextNode(name));$('categories').append(label)});const selected=()=>checks.filter(c=>c.checked).map(c=>c.value),update=()=>$('start').disabled=!selected().length;checks.forEach(c=>c.addEventListener('change',update));const params=new URLSearchParams(location.search);let lock=false;const mask=params.get('type');if(mask!==null&&/^[01]{3}$/.test(mask)){checks.forEach((c,i)=>{c.checked=mask[i]==='1';c.disabled=true});lock=true}if(params.has('n')){const n=Number(params.get('n'));if(Number.isFinite(n))$('count').value=Math.max(1,Math.min(50,Math.floor(n)));$('count').disabled=true;lock=true}if(['basic','intermediate','advanced'].includes(params.get('diff'))){$('difficulty').value=params.get('diff');$('difficulty').disabled=true;lock=true}if(lock)$('locked').classList.remove('hidden');update();$('unlock').onclick=()=>{checks.forEach(c=>{c.disabled=false;c.checked=false});$('count').disabled=false;$('difficulty').disabled=false;$('locked').classList.add('hidden');update()};
+const over=s=>`<span class="over">${s}</span>`;const N=a=>`<span class="over">${a}</span>`;const plain=s=>String(s).replace(/<[^>]*>/g,'');const gates=['AND','OR','NAND','NOR','XOR','XNOR'];function calc(g,a,b){return {AND:a&b,OR:a|b,NAND:1-(a&b),NOR:1-(a|b),XOR:a^b,XNOR:1-(a^b)}[g]};function gateExpr(g,a,b){return {AND:`${a} · ${b}`,OR:`${a} + ${b}`,NAND:`(${N(`${a} · ${b}`)})`,NOR:`(${N(`${a} + ${b}`)})`,XOR:`${a} ⊕ ${b}`,XNOR:`(${N(`${a} ⊕ ${b}`)})`}[g]};
+function shape(g,x,y){const isOr=['OR','NOR','XOR','XNOR'].includes(g),bubble=['NAND','NOR','XNOR'].includes(g),path=isOr?'M0 0 Q30 40 0 80 Q52 80 92 40 Q52 0 0 0 Z':'M0 0 H45 A40 40 0 0 1 45 80 H0 Z';return `<g transform="translate(${x} ${y})" fill="none" stroke="#1e466f" stroke-width="3.2"><path d="${path}"/>${['XOR','XNOR'].includes(g)?'<path d="M-11 0 Q19 40 -11 80"/>':''}${bubble?`<circle cx="${isOr?101:94}" cy="40" r="8"/>`:''}</g>`}
+function topology(count){if(count===2)return [{in:['A','B']},{in:[0,'C']}];if(count===3)return [{in:['A','B']},{in:['C','D']},{in:[0,1]}];if(count===4)return [{in:['A','B']},{in:['C','D']},{in:[0,1]},{in:[2,'E']}];return [{in:['A','B']},{in:['C','D']},{in:['0','E']},{in:[0,1]},{in:[3,2]}].map(n=>({in:n.in.map(v=>v==='0'?0:v)}))}
+function circuitEquivalent(a,b,nodes){const names=[...new Set(nodes.flatMap(n=>n.in.filter(x=>typeof x==='string')))];for(let mask=0;mask<(1<<names.length);mask++){const inputs=Object.fromEntries(names.map((name,i)=>[name,(mask>>i)&1]));const evaluate=gs=>{const results=[];nodes.forEach((node,i)=>{const v=node.in.map(x=>typeof x==='number'?results[x]:inputs[x]);results[i]=calc(gs[i],v[0],v[1])});return results.at(-1)};if(evaluate(a)!==evaluate(b))return false}return true}
+function treeExpr(gs,nodes){const memo=[];return nodes.map((node,i)=>memo[i]=gateExpr(gs[i],...node.in.map(v=>typeof v==='number'?`(${memo[v]})`:v)) ).at(-1)}
+function circuitGraph(gs,nodes){
+const levels=[];nodes.forEach((n,i)=>levels[i]=1+Math.max(0,...n.in.filter(v=>typeof v==='number').map(v=>levels[v])));
+const groups={};levels.forEach((lev,i)=>(groups[lev]??=[]).push(i));
+const positions=[];Object.entries(groups).forEach(([lev,ids])=>ids.forEach((id,j)=>positions[id]={x:340+(Number(lev)-1)*270,y:125+j*300}));
+const names=[...new Set(nodes.flatMap(n=>n.in.filter(v=>typeof v==='string')))].sort();
+// Place inputs near their first destination, but enforce a minimum gap so labels never overlap.
+const desired=names.map(name=>{const gi=nodes.findIndex(node=>node.in.includes(name));const pin=nodes[gi].in.indexOf(name);return {name,y:positions[gi].y+(pin?61:19)}}).sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name));
+const minimumGap=62;for(let i=1;i<desired.length;i++)desired[i].y=Math.max(desired[i].y,desired[i-1].y+minimumGap);
+const sourceY=Object.fromEntries(desired.map(item=>[item.name,item.y]));
+const width=Math.max(...positions.map(p=>p.x))+215,height=Math.ceil((Math.max(...positions.map(p=>p.y+115),...desired.map(p=>p.y+30))+35)/10)*10;
+const isOr=g=>['OR','NOR','XOR','XNOR'].includes(g),bubble=g=>['NAND','NOR','XNOR'].includes(g);
+const outputX=i=>positions[i].x+(isOr(gs[i])?92:85)+(bubble(gs[i])?17:0);
+const occupied=[];const step=10,cols=Math.ceil(width/step)+1,rows=Math.ceil(height/step)+1;
+// Reserve the full gate footprint plus a clearance zone, including XOR's extra curve.
+const blocked=(x,y,source,target)=>positions.some((p,i)=>{
+ if(i===source||i===target)return false;
+ return x>=p.x-24&&x<=p.x+122&&y>=p.y-22&&y<=p.y+102;
+});
+function route(start,end,source,target){
+ // Prefer a direct horizontal wire, then a single right-angle turn if clear.
+ const clearSegment=(a,b)=>{if(a[0]!==b[0]&&a[1]!==b[1])return false;const length=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));for(let t=0;t<=length;t+=5){const x=a[0]+(b[0]-a[0])*t/(length||1),y=a[1]+(b[1]-a[1])*t/(length||1);if(blocked(x,y,source,target))return false}return true};
+ const direct=[start,end],elbow1=[start,[end[0],start[1]],end],elbow2=[start,[start[0],end[1]],end];
+ for(const candidate of [direct,elbow1,elbow2]){if(candidate.every((p,i)=>!i||clearSegment(candidate[i-1],p))){for(let i=1;i<candidate.length;i++)occupied.push([...candidate[i-1],...candidate[i]]);return candidate.map((p,i)=>`${i?'L':'M'}${p[0]} ${p[1]}`).join(' ')}}
+
+ const sx=Math.round(start[0]/step),sy=Math.round(start[1]/step),ex=Math.round(end[0]/step),ey=Math.round(end[1]/step);
+ const key=(x,y,d)=>`${x},${y},${d}`;
+ const states=new Map(),queue=[];const first={x:sx,y:sy,d:0,cost:0,prev:null};states.set(key(sx,sy,0),first);queue.push(first);
+ let found=null;const dirs=[[1,0],[0,1],[0,-1],[-1,0]];
+ // Dijkstra: penalise bends and sharing a wire lane, while never entering a gate.
+ while(queue.length){let best=0;for(let i=1;i<queue.length;i++)if(queue[i].cost<queue[best].cost)best=i;
+ const cur=queue.splice(best,1)[0];if(cur!==states.get(key(cur.x,cur.y,cur.d)))continue;
+ if(cur.x===ex&&cur.y===ey){found=cur;break}
+ for(let d=0;d<4;d++){const nx=cur.x+dirs[d][0],ny=cur.y+dirs[d][1];if(nx<4||ny<2||nx>=cols-2||ny>=rows-2)continue;
+ const px=nx*step,py=ny*step;if(blocked(px,py,source,target))continue;
+ // For the source and destination gate, allow only the short pin corridor.
+ if(source!==null){const p=positions[source];if(px>=p.x-20&&px<=p.x+118&&py>=p.y-18&&py<=p.y+100&&!(Math.abs(py-(p.y+40))<=12&&px>=outputX(source)-10))continue}
+ if(target!==null){const p=positions[target];if(px>=p.x-20&&px<=p.x+118&&py>=p.y-18&&py<=p.y+100&&!(px<=p.x+10&&Math.abs(py-end[1])<=12))continue}
+ const bend=cur.d!==0&&cur.d!==d+1?80:0;const shared=occupied.some(([ax,ay,bx,by])=>Math.min(ax,bx)<=px&&px<=Math.max(ax,bx)&&Math.min(ay,by)<=py&&py<=Math.max(ay,by))?5:0;
+ const cost=cur.cost+1+bend+shared;const k=key(nx,ny,d+1);if(!states.has(k)||states.get(k).cost>cost){const n={x:nx,y:ny,d:d+1,cost,prev:cur};states.set(k,n);queue.push(n)}}}
+ if(!found)return `M${start[0]} ${start[1]} H${Math.max(start[0]+15,end[0]-35)} V${end[1]} H${end[0]}`;
+ const pts=[];for(let t=found;t;t=t.prev)pts.push([t.x*step,t.y*step]);pts.reverse();pts[0]=[sx*step,sy*step];pts[pts.length-1]=[ex*step,ey*step];
+ const clean=[pts[0]];for(let i=1;i<pts.length-1;i++){const a=clean[clean.length-1],b=pts[i],c=pts[i+1];if((a[0]===b[0]&&b[0]===c[0])||(a[1]===b[1]&&b[1]===c[1]))continue;clean.push(b)}clean.push([ex*step,ey*step]);
+ // Connect exact pin positions with orthogonal segments, never diagonal lines.
+ if(start[0]!==clean[0][0]||start[1]!==clean[0][1])clean.unshift([start[0],clean[0][1]]),clean.unshift(start);else clean[0]=start;
+ const last=clean[clean.length-1];if(last[0]!==end[0]||last[1]!==end[1])clean.push([end[0],last[1]],end);else clean[clean.length-1]=end;
+ for(let i=1;i<clean.length;i++)occupied.push([...clean[i-1],...clean[i]]);
+ return clean.map((p,i)=>`${i?'L':'M'}${p[0]} ${p[1]}`).join(' ')
+}
+let paths='',labels='',symbols='',dots='',inputPaths='';const inputColours=['#c04a38','#147e67','#7253bb','#bd731d','#1779a5','#a33c78'];const useCount={};nodes.forEach(n=>n.in.forEach(v=>{if(typeof v==='string')useCount[v]=(useCount[v]||0)+1;else useCount['g'+v]=(useCount['g'+v]||0)+1}));
+names.forEach((name,i)=>{const y=sourceY[name];labels+=`<text x="18" y="${y-9}" fill="${inputColours[i%inputColours.length]}">${name}</text>`;inputPaths+=`<path d="M45 ${y} H${105+i*20}" stroke="${inputColours[i%inputColours.length]}"/>`});
+const uses={};const branchStarts={};nodes.forEach((node,i)=>{const p=positions[i];symbols+=`<g class="gate-cover">${shape(gs[i],p.x,p.y)}</g><text x="${p.x+43}" y="${p.y-31}" text-anchor="middle" font-family="system-ui,Arial" font-size="19" font-weight="700" fill="#193d6b">Gate ${i+1}</text>`;node.in.forEach((src,k)=>{
+ const end=[p.x,p.y+(k?61:19)];let start,source=null,branch;
+ if(typeof src==='string'){const index=names.indexOf(src);start=[105+index*20,sourceY[src]];branch=src}else{source=src;start=[outputX(src)+32,positions[src].y+40];branch='g'+src;if(!branchStarts[src]){paths+=`<path d="M${outputX(src)} ${start[1]} H${start[0]}"/>`;branchStarts[src]=true}}
+ const routed=route(start,end,source,i);if(typeof src==='string'){const index=names.indexOf(src);inputPaths+=`<path d="${routed}" stroke="${inputColours[index%inputColours.length]}"/>`}else paths+=`<path d="${routed}"/>`;
+ if(useCount[branch]>1&&!uses[branch]){const colour=typeof src==='string'?inputColours[names.indexOf(src)%inputColours.length]:'#1e466f';dots+=`<circle cx="${start[0]}" cy="${start[1]}" r="4.5" fill="${colour}"/>`;uses[branch]=true}
+ });if(i===nodes.length-1){const y=p.y+40;paths+=`<path d="M${outputX(i)} ${y} H${width-38}"/>`;labels+=`<text x="${width-34}" y="${y-9}">Q</text>`}});
+return `<svg viewBox="0 0 ${width} ${height}" style="width:${width}px;max-width:none" role="img" aria-label="${gs.length} gate circuit with routed wires and branch junction dots"><g fill="none" stroke="#1e466f" stroke-width="2.6" stroke-linejoin="round">${paths}</g><g fill="none" stroke-width="4" stroke-linecap="round">${inputPaths}</g>${symbols}<g fill="#1e466f">${dots}</g><g fill="#1e466f" font-size="18">${labels}</g></svg>`}
+function chainCircuit(gs){const labels=['A','B','C','D','E','F'];const width=gs.length*210+110;let wires='',symbols='',texts='';gs.forEach((g,i)=>{const x=90+i*210,y=50,or=['OR','NOR','XOR','XNOR'].includes(g),bubble=['NAND','NOR','XNOR'].includes(g),out=x+(or?92:85)+(bubble?17:0);symbols+=shape(g,x,y);if(i===0){wires+=`<path d="M25 72 H${x} M25 108 H${x}"/>`;texts+='<text x="8" y="67">A</text><text x="8" y="103">B</text>'}else{const previous=90+(i-1)*210+(['OR','NOR','XOR','XNOR'].includes(gs[i-1])?92:85)+(['NAND','NOR','XNOR'].includes(gs[i-1])?17:0);wires+=`<path d="M${previous} 90 H${x-18} V72 H${x} M${x-35} 170 H${x-18} V108 H${x}"/>`;texts+=`<text x="${x-53}" y="165">${labels[i+1]}</text>`}if(i===gs.length-1){wires+=`<path d="M${out} 90 H${width-28}"/>`;texts+=`<text x="${width-25}" y="84">Q</text>`}});return `<svg viewBox="0 0 ${width} 205" style="width:${width}px;max-width:none" role="img" aria-label="Circuit containing ${gs.length} connected gates"><g fill="none" stroke="#1e466f" stroke-width="3">${wires}</g>${symbols}<g fill="#1e466f" font-size="17">${texts}</g></svg>`}
+function circuit(g1,g2){const out1=110+(['OR','NOR','XOR','XNOR'].includes(g1)?92:85)+(['NAND','NOR','XNOR'].includes(g1)?17:0),out2=305+(['OR','NOR','XOR','XNOR'].includes(g2)?92:85)+(['NAND','NOR','XNOR'].includes(g2)?17:0);return `<svg viewBox="0 0 500 210" role="img" aria-label="First gate ${g1} on A and B, second gate ${g2} on its result and C"><g fill="none" stroke="#1e466f" stroke-width="3"><path d="M28 55 H110 M28 95 H110 M${out1} 75 H285 V110 H305 M28 170 H305 M${out2} 130 H477"/></g>${shape(g1,110,35)}${shape(g2,305,90)}<g fill="#1e466f" font-size="17"><text x="8" y="49">A</text><text x="8" y="91">B</text><text x="8" y="166">C</text><text x="478" y="124">Q</text></g></svg>`}
+// Each question is generated from a known Boolean identity or an explicitly evaluated truth function.
+const rules=[
+ {q:a=>`${a} + 0`,a:a=>a,name:'Identity law'}, {q:a=>`${a} · 1`,a:a=>a,name:'Identity law'},
+ {q:a=>`${a} + 1`,a:a=>'1',name:'Domination law'}, {q:a=>`${a} · 0`,a:a=>'0',name:'Domination law'},
+ {q:a=>`${a} + ${a}`,a:a=>a,name:'Idempotent law'}, {q:a=>`${a} · ${a}`,a:a=>a,name:'Idempotent law'},
+ {q:a=>`${a} + ${N(a)}`,a:a=>'1',name:'Complement law'}, {q:a=>`${a} · ${N(a)}`,a:a=>'0',name:'Complement law'},
+ {q:a=>N(N(a)),a:a=>a,name:'Double negation law'},
+ {q:a=>`${a} + (${a} · B)`,a:a=>a,name:'Absorption law'},
+ {q:a=>`${a} · (${a} + B)`,a:a=>a,name:'Absorption law'}];
+const dm=[{q:(a,b)=>N(`(${a} · ${b})`),a:(a,b)=>`${N(a)} + ${N(b)}`},{q:(a,b)=>N(`(${a} + ${b})`),a:(a,b)=>`${N(a)} · ${N(b)}`},{q:(a,b)=>`${N(a)} + ${N(b)}`,a:(a,b)=>N(`(${a} · ${b})`)},{q:(a,b)=>`${N(a)} · ${N(b)}`,a:(a,b)=>N(`(${a} + ${b})`)}];
+function choice(correct,wrong){const choices=[correct,...shuffle([...new Set(wrong.filter(x=>x!==correct))]).slice(0,3)];return shuffle(choices)}
+function make(cat,d){const variable=pick(['A','B','C']);if(cat==='simplify'){
+const basic=rules.slice(0,9), intermediate=rules.slice(9);
+const complex=[
+{q:(a,b)=>N(`(${a} · ${b})`) + ` · ${a}`,a:(a,b)=>`${a} · ${N(b)}`,name:'De Morgan, then distributive and complement laws'},
+{q:(a,b)=>N(`(${a} + ${b})`) + ` + ${a}`,a:(a,b)=>`${a} + ${N(b)}`,name:'De Morgan, then absorption'},
+{q:(a,b)=>N(`(${a} · ${b})`) + ` · ${b}`,a:(a,b)=>`${N(a)} · ${b}`,name:'De Morgan, then complement and identity laws'},
+{q:(a,b)=>N(`(${a} + ${b})`) + ` + ${b}`,a:(a,b)=>`${N(a)} + ${b}`,name:'De Morgan, then absorption'},
+{q:(a,b)=>N(`(${a} · ${b})`) + ` · (${a} + ${b})`,a:(a,b)=>`${a} · ${N(b)} + ${N(a)} · ${b}`,name:'De Morgan, then distribution'},
+{q:(a,b)=>N(`(${a} + ${b})`) + ` + (${a} · ${b})`,a:(a,b)=>`${N(a)} · ${N(b)} + ${a} · ${b}`,name:'De Morgan, then distribution'}
+];
+let rule,q,a;if(d==='intermediate'){const b=variable==='B'?'C':'B';const patterns=[{q:`${variable} + (${N(variable)} · ${b})`,a:`${variable} + ${b}`,name:'Distributive and complement laws'},{q:`(${variable} + ${b}) · (${variable} + ${N(b)})`,a:variable,name:'Distributive and complement laws'},{q:`${variable} · (${N(variable)} + ${b})`,a:`${variable} · ${b}`,name:'Distributive and complement laws'},{q:`(${variable} · ${b}) + (${variable} · ${N(b)})`,a:variable,name:'Factorisation and complement laws'},{q:`${variable} + (${N(variable)} · ${N(b)})`,a:`${variable} + ${N(b)}`,name:'Distributive and complement laws'}];const pattern=pick(patterns);rule={name:pattern.name};q=pattern.q;a=pattern.a}else if(d==='advanced'){rule=pick(complex);const b=variable==='B'?'C':'B';q=rule.q(variable,b);a=rule.a(variable,b)}else{rule=pick(basic);q=rule.q(variable);a=rule.a(variable)}
+const wrong=[...new Set(['0','1','A','B','C',N(variable),`${variable} + B`,`${variable} · B`,N(`(${variable} + B)`),`${variable} + ${N('B')}`,`${N(variable)} · B`,`${N(variable)} + B`,`${variable} · ${N('B')}`].filter(x=>x!==a))];
+return {cat,prompt:'Simplify this Boolean expression.',extra:q,type:'choice',options:choice(a,wrong),answer:a,explain:`${rule.name}. Correct simplified expression: ${plain(a)}.`}}
+if(cat==='tables'){
+const pool=d==='basic'?['AND','OR','NAND','NOR','XOR','XNOR']:gates;const g1=pick(pool),g2=pick(pool),g3=pick(pool);const count=d==='basic'?2:d==='advanced'?4:3;
+const rows=Array.from({length:2**count},(_,i)=>Array.from({length:count},(_,j)=>(i>>(count-j-1))&1));
+const first=rows.map(r=>calc(g1,r[0],r[1]));const second=d==='advanced'?rows.map(r=>calc(g2,r[2],r[3])):null;
+const answer=rows.map((r,i)=>count===2?first[i]:count===3?calc(g2,first[i],r[2]):calc(g3,first[i],second[i]));
+const expr1=gateExpr(g1,'A','B'),expr2=count===4?gateExpr(g2,'C','D'):null;
+const expression=count===2?expr1:count===3?gateExpr(g2,`(${expr1})`,'C'):gateExpr(g3,`(${expr1})`,`(${expr2})`);
+const workColumns=count===2?[]:count===3?[{label:expr1,values:first}]:[{label:expr1,values:first},{label:expr2,values:second}];
+return {cat,prompt:'Complete the truth table. Use the labelled working columns before calculating Q.',extra:expression,type:'truth',rows,heads:[...'ABCD'.slice(0,count),...workColumns.map(x=>x.label),'Q'],workColumns,answer,explain:`Outputs in row order: ${answer.join(', ')}.`}}
+const pool=d==='basic'?['AND','OR','NAND','NOR','XOR','XNOR']:d==='intermediate'?['AND','OR','NAND','NOR','XOR','XNOR']:gates;const gateCount=d==='basic'?2:d==='intermediate'?3:4;const nodes=topology(gateCount);if(gateCount===4&&rand(2)===0)nodes[3].in[1]='A';const gateSequence=Array.from({length:gateCount},()=>pick(pool));const target=treeExpr(gateSequence,nodes);return {cat,prompt:`Build a circuit with ${gateCount} gates. Select each gate to match the expression. Inputs enter from the left and branches combine.`,extra:target,type:'builder',nodes,answer:gateSequence,explain:`One valid gate sequence: ${gateSequence.join(' → ')}. Equivalent circuits are also accepted.`,visual:circuitGraph(gateSequence,nodes)}}
+
+let items=[],started,attempt;function render(){const host=$('questions');host.replaceChildren();items.forEach((q,i)=>{const el=document.createElement('article');el.className='question';el.innerHTML=`<h3>Question ${i+1}: ${q.prompt}</h3>${q.extra?`<div class="expression">${q.extra}</div>`:''}`;q.el=el;if(q.type==='choice'){const opts=document.createElement('div');opts.className='options';q.options.forEach(v=>{const b=document.createElement('button');b.type='button';b.innerHTML=v;b.addEventListener('click',()=>{q.response=v;opts.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});opts.append(b)});el.append(opts)}else if(q.type==='truth'){q.response=Array(q.rows.length).fill(0);q.workResponse=q.workColumns.map(()=>Array(q.rows.length).fill(0));const table=document.createElement('table');table.className='truth';const tr=document.createElement('tr');q.heads.forEach(h=>{const th=document.createElement('th');th.innerHTML=h;tr.append(th)});table.append(tr);q.rows.forEach((r,j)=>{const row=document.createElement('tr');r.forEach(v=>{const td=document.createElement('td');td.textContent=v;row.append(td)});const addBit=(kind)=>{const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='0';b.setAttribute('aria-label',`Row ${j+1} ${kind} 0`);b.addEventListener('click',()=>{const arr=kind.startsWith('working')?q.workResponse[Number(kind.slice(7))]:q.response;arr[j]=1-arr[j];b.textContent=arr[j];b.setAttribute('aria-label',`Row ${j+1} ${kind} ${arr[j]}`)});td.append(b);row.append(td)};q.workColumns.forEach((_,wi)=>addBit('working'+wi));addBit('output');table.append(row)});el.append(table)}else{q.response=Array(q.answer.length).fill('AND');const panel=document.createElement('div');panel.className='builder';const preview=document.createElement('div');preview.className='diagram';function refresh(){preview.innerHTML=circuitGraph(q.response,q.nodes)};q.answer.forEach((_,i)=>{const lab=document.createElement('label');lab.textContent=`Gate ${i+1} (${q.nodes[i].in.map(v=>typeof v==='number'?`gate ${v+1}`:v).join(', ')})`; const sel=document.createElement('select');gates.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;sel.append(o)});sel.value='AND';sel.addEventListener('change',()=>{q.response[i]=sel.value;refresh()});lab.append(document.createElement('br'),sel);panel.append(lab)});el.append(panel,preview);refresh();const note=document.createElement('p');note.className='tip';note.textContent='Choose each gate in order. The circuit preview updates automatically.';el.append(note)}host.append(el)})}function begin(){const ids=selected();if(!ids.length)return;let n=Math.max(1,Math.min(50,Math.floor(Number($('count').value)||5)));if($('difficulty').value==='basic'&&ids.length===1&&ids[0]==='tables')n=Math.min(n,6);$('count').value=n;const seen=new Set();items=shuffle(Array.from({length:n},(_,i)=>{const cat=ids[i%ids.length];let q,signature,tries=0;do{q=make(cat,$('difficulty').value);signature=cat==='tables'?q.extra:cat==='simplify'?q.extra:null;tries++}while(signature&&seen.has(signature)&&tries<120);if(signature)seen.add(signature);return q}));started=new Date();attempt=`${started.getFullYear()}${String(started.getMonth()+1).padStart(2,'0')}${String(started.getDate()).padStart(2,'0')}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;$('settings').classList.add('hidden');$('quiz').classList.remove('hidden');$('heading').textContent=`${n} questions`;$('mark').classList.remove('hidden');$('results').classList.add('hidden');render();scrollTo(0,0)}$('start').onclick=begin;$('back').onclick=()=>{$('quiz').classList.add('hidden');$('settings').classList.remove('hidden');scrollTo(0,0)};const stamp=d=>d.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'medium'});$('mark').onclick=()=>{const submitted=new Date();let score=0;items.forEach(q=>{const ok=q.type==='truth'?q.answer.every((v,i)=>v===q.response[i])&&q.workColumns.every((col,wi)=>col.values.every((v,i)=>v===q.workResponse[wi][i])):q.type==='builder'?circuitEquivalent(q.answer,q.response,q.nodes):q.answer===q.response;if(ok)score++;q.ok=ok;q.el.classList.add(ok?'correct':'wrong');const fb=document.createElement('div');fb.className='feedback';fb.innerHTML=`<strong>${ok?'Correct':'Incorrect'}</strong>. ${q.type==='builder'?'One valid answer':'Correct answer'}: ${Array.isArray(q.answer)?q.answer.join(', '):q.answer}.${q.workColumns?.length?` Working columns: ${q.workColumns.map(c=>c.values.join(', ')).join(' | ')}.`:''} ${q.explain}`;q.el.append(fb);q.el.querySelectorAll('button,select').forEach(b=>b.disabled=true)});$('mark').classList.add('hidden');const r=$('results');r.replaceChildren();r.classList.remove('hidden');const h=document.createElement('h2');h.textContent='Quiz results';r.append(h);const scoreLine=document.createElement('div');scoreLine.className='resultscore';scoreLine.textContent=`${score}/${items.length} (${Math.round(score/items.length*100)}%)`;r.append(scoreLine);const instructions=document.createElement('p');instructions.textContent='Copy the summary below into OneNote as evidence of your work. It includes your answers, corrections, and score.';r.append(instructions);const evidenceHeading=document.createElement('h3');evidenceHeading.textContent='Quiz evidence';r.append(evidenceHeading);const answerLines=items.map((q,i)=>{const answer=q.response===undefined?'Not answered':Array.isArray(q.response)?q.response.join(', '):q.response;const working=q.workColumns?.length?q.workColumns.map((col,wi)=>`\nWorking ${wi+1}: ${q.workResponse[wi].join(', ')}\nCorrect working ${wi+1}: ${col.values.join(', ')}`).join(''):'';const correct=Array.isArray(q.answer)?q.answer.join(', '):q.answer;return `Question ${i+1}: ${q.prompt}${q.extra?' '+plain(q.extra):''}\nYour answer: ${plain(answer)}${working}\n${q.ok?'Correct':`Correction: ${plain(correct)}`}\n${plain(q.explain)}`}).join('\n\n');const summary=`Logic 2 Quiz\nScore: ${score}/${items.length} (${Math.round(score/items.length*100)}%)\nCategories: ${selected().map(id=>defs.find(d=>d[0]===id)[1]).join(', ')}\nDifficulty: ${$('difficulty').value}\nStarted: ${stamp(started)}\nSubmitted: ${stamp(submitted)}\nAttempt ID: ${attempt}\n\n${answerLines}`;const p=document.createElement('div');p.className='evidence';p.tabIndex=0;p.textContent=summary;r.append(p);const actions=document.createElement('div');actions.className='row';[['Copy summary',()=>{const fallback=()=>{const t=document.createElement('textarea');t.value=summary;document.body.append(t);t.select();document.execCommand('copy');t.remove();copy.textContent='Copied!'};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(summary).then(()=>copy.textContent='Copied!').catch(fallback);else fallback()}],['Select summary',()=>{const range=document.createRange();range.selectNodeContents(p);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);p.focus({preventScroll:true})}],['Another quiz',begin],['Change settings / New quiz',()=>$('back').click()]].forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(label==='Copy summary')var copy=b;else b.className='secondary';b.addEventListener('click',fn);actions.append(b)});r.append(actions);r.scrollIntoView({behavior:'smooth'})};})();
+</script>
+</body>
+</html>

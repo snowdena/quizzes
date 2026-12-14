@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Fixed and Floating Point Quiz</title>
+	<style>
+	:root{font-family:system-ui,Arial,sans-serif;color:#17263d;background:#f1f5fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:24px auto;padding:0 16px}header{background:#163a69;color:white;padding:24px;border-radius:13px}h1{margin:0 0 8px}header p{margin:0;color:#e0eaf8}.panel{background:white;border:1px solid #d6dfec;border-radius:12px;padding:22px;margin:16px 0}h2{margin-top:0}fieldset{border:1px solid #cbd6e4;border-radius:9px;margin:12px 0;padding:15px}legend{font-weight:700}.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:14px}.checks label:nth-child(1){grid-column:1;grid-row:1}.checks label:nth-child(2){grid-column:1;grid-row:2}.checks label:nth-child(3){grid-column:2;grid-row:1}.checks label:nth-child(4){grid-column:2;grid-row:2}.checks label:nth-child(5){grid-column:3;grid-row:1}.checks label:nth-child(6){grid-column:3;grid-row:2}.checks label:nth-child(7){grid-column:4;grid-row:1}.checks label:nth-child(8){grid-column:4;grid-row:2}.checks label:nth-child(9){grid-column:4;grid-row:3}.checks label{display:flex;gap:8px;align-items:center}.checks input{width:auto}.start-cell #start{display:block;width:100%;margin:0;min-height:45px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}label{display:block;font-weight:600;margin-bottom:6px}input[type=number],input[type=text],select,textarea{width:100%;padding:11px;border:1px solid #9eafc6;border-radius:7px;font:inherit;color:inherit;background:white}button{background:#1759a6;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;margin:5px 8px 5px 0}button.secondary{background:#e7eff9;color:#163a69}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #e9a829;outline-offset:2px}.hint{font-size:.91rem;color:#526780}.notice{background:#fff3cd;color:#634500;border:1px solid #dfb54d;border-radius:8px;padding:12px;margin:12px 0;font-weight:600}.hidden{display:none}.linkline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.question{border:1px solid #d6dfec;border-radius:9px;padding:17px;margin:12px 0}.number-display{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:12px 0 18px}.bit-group{display:flex;align-items:flex-end;gap:6px;max-width:100%;overflow-x:auto;padding:4px 2px}.bit-cell{display:flex;flex-direction:column;align-items:center;gap:5px}.bit-tile{width:46px;height:52px;border:2px solid #aab9ce;border-radius:8px;background:#e7eff9;color:#163a69;display:flex;align-items:center;justify-content:center;font:700 1.3rem ui-monospace,monospace}.bit-toggle{cursor:pointer}.bit-toggle[aria-pressed="true"]{background:#1759a6;color:white;border-color:#1759a6}.bit-toggle:disabled{opacity:1;cursor:default}.bit-point{font-size:2rem;font-weight:900;color:#b44c0d;align-self:flex-end;line-height:52px;padding:0 2px}.bit-weight{display:block;min-height:18px;text-align:center;font-size:.78rem;font-weight:700;color:#526780;white-space:nowrap}.bit-caption{font-weight:700;color:#31527b;margin-bottom:5px}.bit-group-wrap{max-width:100%}.decimal-tiles{display:flex;gap:5px;flex-wrap:wrap}.binary-answer{margin-top:10px}.binary-answer .bit-group{gap:6px}.question p{font-weight:650}.feedback{margin-top:9px;font-weight:650}.right{color:#13703c}.wrong{color:#aa3027}.error{color:#aa3027;font-weight:650}.score{font-size:1.5rem;font-weight:700}textarea{min-height:280px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#f8fbff;resize:vertical}@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.checks label:nth-child(n){grid-column:auto;grid-row:auto}}@media(max-width:580px){.checks{grid-template-columns:1fr;grid-template-rows:none}.row{grid-template-columns:1fr}.panel{padding:16px}}
+	</style>
+</head>
+
+<body>
+<main class="wrap">
+	<header>
+		<h1>Fixed and Floating Point Quiz</h1>
+		<p>8-bit fixed point, 8-bit mantissa, 4-bit exponent, and two's complement normalisation</p>
+	</header>
+	<section class="panel" id="settings">
+		<h2>Quiz settings</h2>
+		<div id="lockNotice" class="notice hidden" role="status"></div>
+		<fieldset>
+			<legend>Choose conversion categories</legend>
+			<div id="choices" class="checks"></div>
+		</fieldset>
+		<div class="linkline">
+			<span class="hint">URL options: <strong>?types=111111111&amp;n=5&amp;integer=4</strong>. Each 1 selects a category. URL values lock their settings.</span>
+			<button id="unlock" class="secondary" type="button">Unlock</button>
+		</div>
+		<div class="row">
+			<div>
+				<label for="count">Number of questions (1–100)</label>
+				<input id="count" type="number" min="1" max="100" value="5">
+			</div>
+			<div>
+				<label for="intbits">Fixed point bits before binary point (1–7)</label>
+				<select id="intbits"></select>
+			</div>
+			<div class="start-cell">
+				<label for="start">Ready?</label>
+				<button id="start" type="button">Start quiz</button>
+			</div>
+		</div>
+		<p id="splitInfo" class="hint"></p>
+		<p class="hint">Labels: 2C = two's complement; Fixed = fixed point; Float = floating point. Conventions: unsigned fixed point uses 8 bits split at the binary point; signed fixed point uses 8-bit two's complement with the same split. Floating point uses an 8-bit mantissa with a variable binary-point position and a signed 4-bit two's complement exponent. Signed mantissas use two's complement. A normalised signed mantissa has exactly one bit before the point and begins <strong>01</strong> (positive) or <strong>10</strong> (negative). Denary questions show both decimal and mixed-fraction forms. Denary answers accept decimals, simple fractions or mixed fractions (e.g. 2.125, 17/8 or 2 1/8).</p>
+		<p class="hint">Each question is randomly generated from an exactly representable value. For binary answers, click the 0/1 buttons. The binary point and mantissa/exponent separator are fixed and shown clearly.</p>
+		<p id="error" class="error" role="alert"></p>
+	</section>
+
+
+	<section class="panel hidden" id="quiz">
+		<h2 id="quizTitle">Questions</h2>
+		<div id="questions"></div>
+		<button id="mark" type="button">Mark my answers</button>
+		<button id="back" class="secondary" type="button">Change settings / New quiz</button>
+	</section>
+
+	<section class="panel hidden" id="results">
+		<h2>Quiz summary</h2>
+		<p id="score" class="score" aria-live="polite"></p>
+		<p>Copy the evidence below into OneNote.</p>
+		<label for="summary">OneNote evidence</label>
+		<textarea id="summary" readonly></textarea>
+		<div>
+			<button id="copy" type="button">Copy summary</button>
+			<button id="select" class="secondary" type="button">Select summary</button>
+			<button id="again" class="secondary" type="button">Another quiz</button><button id="changeSettings" class="secondary" type="button">Change settings / New quiz</button>
+		</div>
+		<p id="copyStatus" aria-live="polite"></p>
+	</section>
+</main>
+
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);
+const cats=['Denary → Fixed','Fixed → Denary','Denary → 2C Fixed','2C Fixed → Denary','Denary → Float','Float → Denary','Denary → 2C Float','2C Float → Denary','Normalise 2C Float'];
+const labels=$('choices');cats.forEach((c,i)=>{const l=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.value=i;x.checked=false;l.append(x,document.createTextNode(c));labels.append(l)});for(let i=1;i<=7;i++){const o=document.createElement('option');o.value=i;o.textContent=i;$('intbits').append(o)}$('intbits').value='4';
+const params=new URLSearchParams(location.search),mask=params.get('types'),n=params.get('n'),integer=params.get('integer');if(mask&&/^[01]{9}$/.test(mask)){labels.querySelectorAll('input').forEach((x,i)=>{x.checked=mask[i]==='1';x.disabled=true})}if(n&&/^\d+$/.test(n)&&Number(n)>=1&&Number(n)<=100){$('count').value=n;$('count').disabled=true}if(integer&&/^[1-7]$/.test(integer)){$('intbits').value=integer;$('intbits').disabled=true}
+function update(){const lockedCats=[...labels.querySelectorAll('input')].some(x=>x.disabled),lockedN=$('count').disabled,lockedI=$('intbits').disabled;const locked=[lockedCats&&'categories',lockedN&&'question count',lockedI&&'fixed-point split'].filter(Boolean);$('lockNotice').classList.toggle('hidden',!locked.length);$('lockNotice').textContent=locked.length?'🔒 Locked settings from this link: '+locked.join(', ')+'.':'';$('start').disabled=!labels.querySelector('input:checked');$('error').textContent=$('start').disabled?'Select at least one category to start.':'';$('splitInfo').textContent=`Fixed point format: ${$('intbits').value} bits before and ${8-Number($('intbits').value)} bits after the binary point (8 bits total).`}
+labels.addEventListener('change',update);$('intbits').addEventListener('change',update);$('unlock').addEventListener('click',()=>{labels.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});$('count').disabled=false;$('intbits').disabled=false;update()});update();
+const bin=(n,w)=>n.toString(2).padStart(w,'0'),signed=(n,bits)=>n>=2**(bits-1)?n-2**bits:n,fmt=(v)=>{if(Object.is(v,-0))return '0';return String(Number(v.toFixed(12)))};
+function fixedBits(raw,k){const b=bin(raw,8);return b.slice(0,k)+'.'+b.slice(k)}
+function floatBits(m,e,point=1){const bits=bin(m,8);return bits.slice(0,point)+'.'+bits.slice(point)+' '+bin(e&15,4)}
+function valueOf(m,e,isSigned,point=1){return (isSigned?signed(m,8):m)/2**(8-point)*2**e}
+function rng(n){const b=new Uint32Array(1);crypto.getRandomValues(b);return b[0]%n}
+function pick(arr){return arr[rng(arr.length)]}
+let active=[],chosen=[],started=null,attempt='',done=false;
+function makeId(d){const stamp=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('')+'-'+[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',a=new Uint8Array(8);crypto.getRandomValues(a);return stamp+'-'+[...a].map(v=>alphabet[v%alphabet.length]).join('')}
+function stamp(d){return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d).replace(' at ', ', ')}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function mixedFraction(value){
+  if(!Number.isFinite(value))return String(value);
+  const negative=value<0,absolute=Math.abs(value),whole=Math.floor(absolute);
+  let denominator=1;
+  while(denominator<1048576&&Math.abs(absolute*denominator-Math.round(absolute*denominator))>1e-8)denominator*=2;
+  let numerator=Math.round((absolute-whole)*denominator);
+  if(numerator===0)return String(value);
+  const divisor=gcd(numerator,denominator);numerator/=divisor;denominator/=divisor;
+  return (negative?'-':'')+(whole?whole+' ':'')+numerator+'/'+denominator;
+}
+function denaryPrompt(value){return fmt(value)+' ('+mixedFraction(value)+')'}
+function question(type,k){const frac=8-k;let m,e,raw,val,prompt,answer,detail='';
+if(type<4){raw=rng(256);val=(type>=2?signed(raw,8):raw)/2**frac;const bits=fixedBits(raw,k);if(type%2===0){prompt=`Convert denary ${denaryPrompt(val)} to ${type>=2?"two's complement":'unsigned'} 8-bit fixed point (${k}.${frac} bits).`;answer=bits}else{prompt=`Convert ${type>=2?"two's complement":'unsigned'} fixed point ${bits} to denary.`;answer=fmt(val)}detail=`${bits} = ${fmt(val)}`}
+else if(type<8){
+const isSigned=type>=6;
+// Keep the smallest possible fractional step at 1/32 (or 1/16 for signed
+// values, so signed denary questions have no more than four decimal places).
+// Reject whole-number results and avoid a 00 prefix on signed mantissas.
+let point,limit;
+for(let tries=0;tries<1000;tries++){
+point=isSigned?2+rng(3):1+rng(4);
+m=isSigned?(rng(2)?128+rng(128):64+rng(64)):1+rng(255);
+const minExponent=(8-point)-(isSigned?4:5);
+e=minExponent+rng(8-minExponent);
+val=valueOf(m,e,isSigned,point);
+if(Number.isInteger(val)||val===0)continue;
+if(isSigned&&bin(m,8).startsWith('00'))continue;
+break;
+}
+const bits=floatBits(m,e,point);
+if(type%2===0){prompt=`Convert denary ${denaryPrompt(val)} to ${isSigned?"two's complement":'unsigned'} floating point (8-bit mantissa, 4-bit exponent).`;answer=bits}
+else{prompt=`Convert ${isSigned?"two's complement":'unsigned'} floating point ${bits} to denary.`;answer=fmt(val)}
+detail=`${bits} = ${fmt(val)}`}
+
+else{const point=2+rng(3),negative=!!rng(2);m=negative?128+rng(64):64+rng(64);e=rng(13-point)-5;val=valueOf(m,e,true,point);const original=floatBits(m,e,point);
+// Keep the eight mantissa bits, shift the point to after one bit and adjust exponent.
+const normalizedExponent=e+point-1;prompt=`Normalise this two's complement floating point value: ${original} (8-bit mantissa, 4-bit exponent).`;answer=floatBits(m,normalizedExponent,1);detail=`${original} = ${fmt(val)}; normalised ${answer}`}
+return{type,prompt,answer,detail}}
+function binaryAnswer(q){return q.type===8||q.type%2===0}
+function displaySource(q){let match;if(q.type===8||q.type===5||q.type===7)match=q.prompt.match(/[01]{1,7}\.[01]{1,7} [01]{4}/);else if(q.type===1||q.type===3)match=q.prompt.match(/[01]{1,7}\.[01]{1,7}/);else if(q.type%2===0)match=q.prompt.match(/denary (-?\d+(?:\.\d+)?)/);return match?(q.type%2===0&&q.type!==8?match[1]:match[0]):''}
+function tileGroup(value,interactive,label,weights=null){const outer=document.createElement('div');outer.className='bit-group-wrap';if(label){const caption=document.createElement('div');caption.className='bit-caption';caption.textContent=label;outer.append(caption)}const group=document.createElement('div');group.className='bit-group';group.setAttribute('role','group');group.setAttribute('aria-label',label||'Binary number');let bitIndex=0;for(const ch of value){if(ch==='.' ){const dot=document.createElement('span');dot.className='bit-point';dot.textContent='.';dot.setAttribute('aria-label','Binary point');group.append(dot);continue}if(ch===' ')continue;const cell=document.createElement('div');cell.className='bit-cell';const tile=document.createElement(interactive?'button':'span');tile.className='bit-tile'+(interactive?' bit-toggle':'');tile.textContent=interactive?'0':ch;if(interactive){tile.type='button';tile.setAttribute('aria-pressed','false');tile.setAttribute('aria-label','Bit '+(bitIndex+1)+': 0');tile.addEventListener('click',()=>{if(done)return;const next=tile.textContent==='0'?'1':'0';tile.textContent=next;tile.setAttribute('aria-pressed',next==='1'?'true':'false');tile.setAttribute('aria-label','Bit '+(bitIndex+1)+': '+next)})}if(weights){const weight=document.createElement('span');weight.className='bit-weight';weight.textContent=weights[bitIndex];cell.append(weight)}cell.append(tile);group.append(cell);bitIndex++}outer.append(group);return outer}
+function numberVisual(value,interactive,weights=null){const wrap=document.createElement('div');wrap.className='number-display'+(interactive?' binary-answer':'');if(value.includes(' ')){const [mantissa,exponent]=value.split(' ');const mant=tileGroup(mantissa,interactive,'Mantissa (binary point highlighted)');wrap.append(mant,tileGroup(exponent,interactive,'Exponent (4 bits)'))}else if(value.includes('.'))wrap.append(tileGroup(value,interactive,'Fixed point (binary point highlighted)',weights));else if(/^[01]{8}$/.test(value))wrap.append(tileGroup(value,interactive,'Binary number'));else{const group=document.createElement('div');group.className='decimal-tiles';for(const ch of value){const tile=document.createElement('span');tile.className='bit-tile';tile.textContent=ch;group.append(tile)}wrap.append(group)}return wrap}
+function fixedWeights(integerBits,isSigned){
+ const result=[];
+ for(let i=0;i<8;i++){
+  const power=integerBits-1-i;
+  const magnitude=power>=0?String(2**power):'1/'+String(2**(-power));
+  result.push(isSigned&&i===0?'-'+magnitude:magnitude);
+ }
+ return result;
+}
+function readBinary(container,template){const buttons=[...container.querySelectorAll('button.bit-toggle')];let at=0;return [...template].map(c=>c==='0'||c==='1'?buttons[at++].textContent:c).join('')}
+function start(){const count=Number($('count').value),k=Number($('intbits').value);if(!Number.isInteger(count)||count<1||count>100){$('error').textContent='Choose 1 to 100 questions.';return}chosen=[...labels.querySelectorAll('input:checked')].map(x=>Number(x.value));if(!chosen.length){update();return}active=[];started=new Date();attempt=makeId(started);done=false;for(let i=0;i<count;i++)active.push(question(chosen[i%chosen.length],k));for(let i=active.length-1;i>0;i--){let j=rng(i+1);[active[i],active[j]]=[active[j],active[i]]}$('questions').replaceChildren();active.forEach((q,i)=>{const div=document.createElement('div');div.className='question';const source=displaySource(q);const p=document.createElement('p');p.textContent=`${i+1}. ${source?q.prompt.replace(source,'').replace(/ +(?=[.,:])/g,''):q.prompt}`;div.append(p);if(source)div.append(numberVisual(source,false,q.type===1||q.type===3?fixedWeights(k,q.type===3):null));const label=document.createElement('label');label.textContent='Your answer';label.htmlFor='answer'+i;let inp;if(binaryAnswer(q)){inp=numberVisual(q.answer,true,q.type===0||q.type===2?fixedWeights(k,q.type===2):null);inp.id='answer'+i;inp.setAttribute('aria-label','Your binary answer')}else{inp=document.createElement('input');inp.type='text';inp.id='answer'+i;inp.autocomplete='off';inp.spellcheck=false;inp.placeholder='Enter denary answer'}const f=document.createElement('div');f.id='feedback'+i;f.className='feedback';div.append(label,inp,f);$('questions').append(div)});$('quizTitle').textContent=`Questions (${count})`;$('mark').disabled=false;$('results').classList.add('hidden');$('settings').classList.add('hidden');$('quiz').classList.remove('hidden');$('quiz').scrollIntoView({block:'start',behavior:'smooth'})}
+function numeric(s){
+ s=s.trim();
+ if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);
+ const mixed=s.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+ if(mixed){const whole=Number(mixed[1]),num=Number(mixed[2]),den=Number(mixed[3]);if(!den||num>=den)return NaN;return (mixed[1].startsWith('-')?-1:1)*(Math.abs(whole)+num/den)}
+ const fraction=s.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
+ if(fraction&&Number(fraction[2])!==0)return Number(fraction[1])/Number(fraction[2]);
+ return NaN;
+}
+function right(input,q){const s=input.trim();if(q.type<4&&q.type%2===0)return s===q.answer;if(q.type>=4&&(q.type%2===0||q.type===8))return s.replace(/\s+/g,' ')===q.answer;const n=numeric(s);return Number.isFinite(n)&&Math.abs(n-Number(q.answer))<1e-10}
+function correction(q){return binaryAnswer(q)?q.answer:q.answer+' ('+mixedFraction(Number(q.answer))+')'}
+function mark(){if(done)return;done=true;const submitted=new Date();let score=0;const lines=['FIXED AND FLOATING POINT QUIZ','Started: '+stamp(started),'Submitted: '+stamp(submitted),'Attempt ID: '+attempt,'Selected categories: '+chosen.map(i=>cats[i]).join('; '),'Fixed point split: '+$('intbits').value+' before / '+(8-Number($('intbits').value))+' after','Questions: '+active.length,''];active.forEach((q,i)=>{const inp=$('answer'+i),s=binaryAnswer(q)?readBinary(inp,q.answer):inp.value.trim(),ok=right(s,q),f=$('feedback'+i);if(ok)score++;f.className='feedback '+(ok?'right':'wrong');f.textContent=ok?'✓ Correct':'✗ Correct answer: '+correction(q);if(binaryAnswer(q))inp.querySelectorAll('button.bit-toggle').forEach(b=>b.disabled=true);else inp.disabled=true;lines.push(`${i+1}. ${q.prompt}`,`   My answer: ${s||'(no answer)'}`,`   Result: ${ok?'Correct':'Incorrect'}`,`   Correct answer: ${correction(q)}`,'')});const percent=Math.round(score/active.length*100);lines.splice(7,0,`Score: ${score}/${active.length} (${percent}%)`);lines.push('Evidence generated by the Fixed and Floating Point Quiz.');$('summary').value=lines.join('\n');$('score').textContent=`${score} / ${active.length} (${percent}%)`;$('mark').disabled=true;$('results').classList.remove('hidden');$('copyStatus').textContent='';$('results').scrollIntoView({block:'start',behavior:'smooth'})}
+function reset(){$('quiz').classList.add('hidden');$('results').classList.add('hidden');$('settings').classList.remove('hidden');$('settings').scrollIntoView({block:'start',behavior:'smooth'})}
+$('start').addEventListener('click',start);$('mark').addEventListener('click',mark);$('back').addEventListener('click',reset);$('again').addEventListener('click',start);$('changeSettings').addEventListener('click',()=>{labels.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});$('count').disabled=false;$('intbits').disabled=false;active=[];chosen=[];done=false;update();reset()});$('select').addEventListener('click',()=>{$('summary').focus();$('summary').select();$('copyStatus').textContent='Selected. Press Ctrl+C or Cmd+C.'});$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').value);$('copyStatus').textContent='Copied. Paste into OneNote.'}catch{$('summary').focus();$('summary').select();$('copyStatus').textContent='Press Ctrl+C or Cmd+C, then paste into OneNote.'}});
+})();
+</script>
+
+</body>
+</html>
+

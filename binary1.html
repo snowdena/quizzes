@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+	<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>8-bit Number Conversion Quiz</title>
+	<style>
+	:root{font-family:system-ui,Arial,sans-serif;color:#17263d;background:#f1f5fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:30px auto;padding:0 16px}
+	header{background:#163a69;color:white;padding:24px;border-radius:14px}
+	h1{margin:0 0 8px;font-size:1.8rem}header p{margin:0;color:#dce9fa}.panel{background:white;border:1px solid #d7e0ec;border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 2px 8px #163a6910}h2{margin-top:0}label{display:block;font-weight:650;margin-bottom:7px}select,input{width:100%;padding:11px;border:1px solid #aab9ce;border-radius:7px;font:inherit;background:white;color:#17263d}fieldset{border:1px solid #d7e0ec;border-radius:9px;padding:14px;margin-bottom:16px}legend{font-weight:700;padding:0 5px}.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:12px 18px}.checks label{display:flex;align-items:center;gap:9px;font-weight:400;margin:0;min-width:0}.checks input{width:auto;accent-color:#1759a6}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}button{border:0;background:#1759a6;color:white;border-radius:8px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;margin:5px 8px 5px 0}button.secondary{background:#e7eff9;color:#163a69}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #f7b748;outline-offset:2px}.question{border:1px solid #d7e0ec;border-radius:10px;padding:17px;margin:13px 0}.question-value{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 15px}.question-value.binary{display:grid;grid-template-columns:repeat(8,48px);overflow-x:auto}.question-digit{display:flex;align-items:center;justify-content:center;width:48px;height:52px;border:2px solid #aab9ce;border-radius:8px;background:#e7eff9;color:#163a69;font:700 1.35rem ui-monospace,monospace}.question-value .bit-column{min-width:0}.bit-buttons{display:grid;grid-template-columns:repeat(8,48px);gap:6px;margin-top:8px;max-width:100%;overflow-x:auto}.bit-column{display:flex;flex-direction:column;align-items:center;gap:5px}.bit-weight{font-size:.88rem;font-weight:700;color:#53667f;text-align:center}.bit-column button{flex-shrink:0}.bit-buttons button{width:48px;height:52px;margin:0;padding:0;font:700 1.35rem ui-monospace,monospace;background:#e7eff9;color:#163a69;border:2px solid #aab9ce}.bit-buttons button[aria-pressed="true"]{background:#1759a6;color:white;border-color:#1759a6}.bit-buttons button:disabled{opacity:1;cursor:default}.question p{margin:0 0 12px;font-weight:650}.feedback{margin-top:10px;font-weight:650}.right{color:#13703c}.wrong{color:#a52a27}.hint{color:#53667f;font-size:.9rem}.error{color:#a52a27;font-weight:650}.link-options{width:100%;border-collapse:collapse}.link-options td:first-child{width:100%}.link-options td:last-child{text-align:right;white-space:nowrap}.link-options #unlock{margin-right:0}.start-slot{display:flex;align-items:end}.start-slot button{width:100%;margin:0;min-height:45px}.notice{background:#fff3cd;border:1px solid #e4b64e;border-radius:8px;padding:12px 15px;margin:14px 0;color:#604400;font-weight:650}.score{font-size:1.5rem;font-weight:750}textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #aab9ce;border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace;color:#17263d;background:#f8fbff}.hidden{display:none}@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto)}}@media(max-width:550px){.checks{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.row{grid-template-columns:1fr}header{padding:18px}.panel{padding:16px}}
+	</style>
+</head>
+<body>
+<main class="wrap">
+	<header>
+		<h1>8-bit Number Conversion Quiz</h1>
+		<p>Practise denary, binary, hexadecimal conversions.</p>
+	</header>
+
+	<section class="panel" id="settings">
+		<h2>Set up your quiz</h2>
+		<div id="lockedNotice" class="notice hidden" role="status"></div>
+		<fieldset>
+			<legend>Choose conversion types</legend>
+			<div class="checks" id="typeChoices"></div>
+		</fieldset>
+		<table class="link-options">
+			<tr>
+				<td>
+					<p class="hint">Link options: <strong>?types=111111&amp;n=5</strong> (six digits in the order shown above; 1 = selected, 0 = not selected).<br> 
+					Valid URL settings lock the corresponding controls until you choose to unlock them.</p>
+				</td>
+				<td><button type="button" class="secondary" id="unlock">Unlock</button></td>
+			</tr>
+		</table>
+		
+		<div class="row">
+			<div>
+				<label for="count">Number of questions (1 to 256)</label>
+				<input id="count" type="number" min="1" max="256" step="1" value="5">
+			</div>
+			<div class="start-slot">
+				<button type="button" id="start">Start quiz</button>
+			</div>
+		</div>
+		<p class="hint">Each quiz uses unique 8-bit patterns. Denary ranges from 0 to 255. <br>For binary answers, click the eight 0/1 buttons to toggle each bit; hexadecimal answers use two digits. Hexadecimal letters are not case-sensitive.</p>
+		<p id="setupError" class="error" role="alert"></p>
+	</section>
+		
+	<section class="panel hidden" id="quiz">
+		<h2 id="quizHeading">Your questions</h2>
+		<div id="questions"></div>
+		<button type="button" id="mark">Mark my answers</button>
+		<button type="button" class="secondary" id="reset">Change settings / New quiz</button>
+	</section>
+
+	<section class="panel hidden" id="results">
+		<h2>Quiz results</h2>
+		<p class="score" id="score" aria-live="polite"></p>
+		<p>Copy the summary below into OneNote as evidence of your work. It includes your answers, corrections, and score.</p>
+		<label for="summary">Quiz evidence</label>
+		<textarea id="summary" readonly></textarea>
+		<div>
+			<button type="button" id="copy">Copy summary</button>
+			<button type="button" class="secondary" id="select">Select summary</button>
+			<button type="button" class="secondary" id="again">Try another quiz</button>
+			<button type="button" class="secondary" id="changeSettings">Change settings / New quiz</button>
+		</div>
+		<p id="copyStatus" class="hint" aria-live="polite"></p>
+	</section>
+</main>
+
+<script>
+(()=>{'use strict';
+const types=[['den','bin','Denary to Binary'],['bin','den','Binary to Denary'],['den','hex','Denary to Hex'],['hex','den','Hex to Denary'],['bin','hex','Binary to Hex'],['hex','bin','Hex to Binary']];
+const $=id=>document.getElementById(id),choices=$('typeChoices');let active=[];let selectedCategories=[];let marked=false;let startedAt=null;let attemptId="";
+for(const [i,t] of types.entries()){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=String(i);input.checked=false;label.append(input,document.createTextNode(t[2]));choices.append(label)}
+const format=(n,base)=>base==='bin'?n.toString(2).padStart(8,'0'):base==='hex'?n.toString(16).toUpperCase().padStart(2,'0'):String(n);
+const baseName={den:'denary',bin:'binary',hex:'hexadecimal'};
+const params=new URLSearchParams(location.search);const mask=params.get('types');const queryCount=params.get('n');
+const validMask=mask!==null&&/^[01]{6}$/.test(mask);
+const validCount=queryCount!==null&&/^(?:[1-9]|[1-9]\d|1\d\d|2[0-4]\d|25[0-6])$/.test(queryCount);
+if(validMask){[...choices.querySelectorAll('input')].forEach((el,i)=>{el.checked=mask[i]==='1';el.disabled=true})}
+if(validCount){$('count').value=queryCount;$('count').disabled=true}
+function updateStart(){const any=!!choices.querySelector('input:checked');$('start').disabled=!any;$('setupError').textContent=any?'':'Select at least one conversion type to start the quiz.'}
+function updateNotice(){const categoriesLocked=[...choices.querySelectorAll('input')].some(el=>el.disabled),countLocked=$('count').disabled;const notice=$('lockedNotice');notice.classList.toggle('hidden',!categoriesLocked&&!countLocked);notice.textContent=categoriesLocked&&countLocked?'🔒 Locked settings: conversion categories and question count are set by this link.':categoriesLocked?'🔒 Locked settings: conversion categories are set by this link.':'🔒 Locked settings: question count is set by this link.'}
+choices.addEventListener('change',updateStart);
+$('unlock').addEventListener('click',()=>{choices.querySelectorAll('input').forEach(el=>{el.disabled=false;el.checked=false});$('count').disabled=false;updateNotice();updateStart()});
+updateNotice();updateStart();
+function randomInt(max){const a=new Uint32Array(1);const limit=Math.floor(4294967296/max)*max;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%max}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=randomInt(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function stamp(d){return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d).replace(' at ', ', ')}
+function makeAttemptId(d){const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('');const time=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';const bytes=new Uint8Array(8);crypto.getRandomValues(bytes);return date+'-'+time+'-'+Array.from(bytes,b=>chars[b%chars.length]).join('')}
+function start(){const selected=[...choices.querySelectorAll('input:checked')].map(el=>types[Number(el.value)]);const raw=$('count').value.trim(),count=Number(raw);$('setupError').textContent='';if(!selected.length){$('setupError').textContent='Select at least one conversion type.';return}if(!/^\d+$/.test(raw)||!Number.isInteger(count)||count<1||count>256){$('setupError').textContent='Enter a whole number of questions between 1 and 256.';return}
+startedAt=new Date();attemptId=makeAttemptId(startedAt);selectedCategories=selected.map(t=>t[2]);const numbers=shuffle(Array.from({length:256},(_,i)=>i)).slice(0,count);active=numbers.map((n,i)=>({n,type:selected[i%selected.length]}));shuffle(active);marked=false;$('questions').replaceChildren();active.forEach((q,i)=>{const box=document.createElement('div');box.className='question';const prompt=document.createElement('p');prompt.textContent=`Question ${i+1}: Convert from ${baseName[q.type[0]]} to ${baseName[q.type[1]]}:`;const shown=document.createElement('div');shown.className='question-value'+(q.type[0]==='bin'?' binary':'');shown.setAttribute('aria-label',`${baseName[q.type[0]]} number ${format(q.n,q.type[0])}`);const source=format(q.n,q.type[0]);for(let bit=0;bit<source.length;bit++){const digit=document.createElement('span');digit.className='question-digit';digit.textContent=source[bit];if(q.type[0]==='bin'){const col=document.createElement('div');col.className='bit-column';if(q.type[1]==='den'||q.type[1]==='hex'){const weight=document.createElement('span');weight.className='bit-weight';weight.textContent=String(q.type[1]==='hex'?2**(3-bit%4):2**(7-bit));col.append(weight)}col.append(digit);shown.append(col)}else shown.append(digit)}const label=document.createElement('label');label.htmlFor='answer'+i;label.textContent='Your answer';let input;if(q.type[1]==='bin'){input=document.createElement('div');input.id='answer'+i;input.className='bit-buttons';input.setAttribute('role','group');input.setAttribute('aria-label','Eight-bit binary answer');for(let bit=0;bit<8;bit++){const column=document.createElement('div');column.className='bit-column';const weight=document.createElement('span');weight.className='bit-weight';weight.textContent=String(2**(7-bit));const button=document.createElement('button');button.type='button';button.textContent='0';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',`Bit ${8-bit}: 0`);button.addEventListener('click',()=>{if(marked)return;const next=button.textContent==='0'?'1':'0';button.textContent=next;button.setAttribute('aria-pressed',next==='1'?'true':'false');button.setAttribute('aria-label',`Bit ${8-bit}: ${next}`)});if(q.type[0]==='hex')weight.textContent=String(2**(3-bit%4));column.append(weight);column.append(button);input.append(column)}}else{input=document.createElement('input');input.id='answer'+i;input.autocomplete='off';input.spellcheck=false;input.maxLength=16}const feedback=document.createElement('div');feedback.id='feedback'+i;feedback.className='feedback';box.append(prompt,shown,label,input,feedback);$('questions').append(box)});$('quizHeading').textContent=`Your questions (${count})`;$('settings').classList.add('hidden');$('results').classList.add('hidden');$('quiz').classList.remove('hidden');$('mark').disabled=false;$('quiz').scrollIntoView({behavior:'smooth',block:'start'})}
+function correctAnswer(raw,q){const t=q.type[1];const pattern=t==='bin'?/^[01]{8}$/:t==='hex'?/^[0-9a-fA-F]{2}$/:/^(0|[1-9]\d{0,2})$/;return pattern.test(raw)&&(parseInt(raw,t==='bin'?2:t==='hex'?16:10)===q.n)}
+function mark(){if(marked)return;marked=true;const submittedAt=new Date();let score=0;const lines=['8-BIT NUMBER CONVERSION QUIZ','Started: '+stamp(startedAt),'Submitted: '+stamp(submittedAt),'Attempt ID: '+attemptId,'Selected categories: '+selectedCategories.join('; '),'Questions: '+active.length,''];active.forEach((q,i)=>{const input=$('answer'+i),answer=q.type[1]==='bin'?[...input.querySelectorAll('button')].map(b=>b.textContent).join(''):input.value.trim(),expected=format(q.n,q.type[1]),ok=correctAnswer(answer,q),feedback=$('feedback'+i);if(ok)score++;feedback.className='feedback '+(ok?'right':'wrong');feedback.textContent=ok?'✓ Correct':'✗ Incorrect. Correct answer: '+expected;if(q.type[1]==='bin')input.querySelectorAll('button').forEach(b=>b.disabled=true);else input.disabled=true;lines.push(`${i+1}. ${format(q.n,q.type[0])} (${q.type[2]})`, `   My answer: ${answer||'(no answer)'}`,`   Result: ${ok?'Correct':'Incorrect'}`,`   Correct answer: ${expected}`,'')});const percent=Math.round(score/active.length*100);$('score').textContent=`${score} / ${active.length} (${percent}%)`;lines.splice(6,0,`Score: ${score}/${active.length} (${percent}%)`);lines.push('Evidence generated by the 8-bit Number Conversion Quiz.');$('summary').value=lines.join('\n');$('mark').disabled=true;$('results').classList.remove('hidden');$('copyStatus').textContent='';$('results').scrollIntoView({behavior:'smooth',block:'start'})}
+function reset(){active=[];marked=false;$('quiz').classList.add('hidden');$('results').classList.add('hidden');$('settings').classList.remove('hidden');$('settings').scrollIntoView({behavior:'smooth',block:'start'})}
+$('start').addEventListener('click',start);$('mark').addEventListener('click',mark);$('reset').addEventListener('click',reset);$('again').addEventListener('click',start);$('changeSettings').addEventListener('click',()=>{choices.querySelectorAll('input').forEach(input=>{input.checked=false;input.disabled=false});$('count').disabled=false;selectedCategories=[];updateNotice();updateStart();reset()});$('select').addEventListener('click',()=>{$('summary').focus();$('summary').select();$('copyStatus').textContent='Summary selected. Press Ctrl+C (or Cmd+C) to copy.'});$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').value);$('copyStatus').textContent='Copied! Paste into OneNote.'}catch(e){$('summary').focus();$('summary').select();$('copyStatus').textContent='Select and press Ctrl+C (or Cmd+C), then paste into OneNote.'}});
+})();
+</script></body></html>
