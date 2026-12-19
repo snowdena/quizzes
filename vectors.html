@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vectors Quiz</title>
+    <style>
+        :root{font-family:system-ui,Arial,sans-serif;color:#17263d;background:#f1f5fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:24px auto;padding:0 16px}header{background:#163a69;color:white;padding:24px;border-radius:13px}h1{margin:0 0 8px}header p{margin:0;color:#e0eaf8}.panel{background:white;border:1px solid #d6dfec;border-radius:12px;padding:22px;margin:16px 0}h2{margin-top:0}fieldset{border:1px solid #cbd6e4;border-radius:9px;margin:12px 0;padding:15px}legend{font-weight:700}.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}.checks label{display:flex;gap:8px;align-items:center;font-weight:550}.checks label:nth-child(1){grid-area:1/1}.checks label:nth-child(2){grid-area:2/1}.checks label:nth-child(3){grid-area:1/2}.checks label:nth-child(4){grid-area:2/2}.checks label:nth-child(5){grid-area:3/2}.checks label:nth-child(6){grid-area:1/3}.checks label:nth-child(7){grid-area:2/3}.checks label:nth-child(8){grid-area:1/4}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}label{display:block;font-weight:600;margin-bottom:6px}input[type=number],input[type=text],select,textarea{width:100%;padding:10px;border:1px solid #9eafc6;border-radius:7px;font:inherit;color:inherit;background:white}button{background:#1759a6;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;margin:5px 8px 5px 0}button.secondary{background:#e7eff9;color:#163a69}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e9a829;outline-offset:2px}.hint{font-size:.91rem;color:#526780}.notice{background:#fff3cd;color:#634500;border:1px solid #dfb54d;border-radius:8px;padding:12px;margin:12px 0;font-weight:600}.hidden{display:none}.question{border:1px solid #d6dfec;border-radius:9px;padding:17px;margin:12px 0}.question>p{font-weight:650}.diagram{width:490px;max-width:100%;display:block;margin:12px auto;background:#f8fbff;border:1px solid #d6dfec;border-radius:9px}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #aab9ce;padding:5px;text-align:center;min-width:45px}th{background:#e7eff9}td input{width:55px!important;padding:7px!important;text-align:center}.list-table td input{width:290px!important;max-width:65vw;text-align:left}.trace td input{width:135px!important;max-width:30vw}.dijkstra td input{width:92px!important;max-width:22vw}.cell{display:flex;flex-direction:column;align-items:center;gap:2px}.correct-small{font-size:11px;color:#13703c;white-space:nowrap;font-weight:650}.bad{background:#fff0ee!important;border:2px solid #c53729!important}.feedback{margin-top:9px;font-weight:650}.right{color:#13703c}.wrong,.error{color:#aa3027}.error{font-weight:650}.score{font-size:1.5rem;font-weight:700}textarea{min-height:150px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#f8fbff}.linkline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.final{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.final label{width:100px}.final input{width:100px}.final .cell{width:100%}.shot-status{font-size:.85rem;color:#31527b}.question-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.question-actions button{font-size:.88rem;padding:8px 12px}.trace-note{font-size:.9rem;color:#526780}@media(max-width:800px){.checks{grid-template-columns:repeat(2,1fr)}.checks label:nth-child(n){grid-area:auto}.row{grid-template-columns:1fr}}@media(max-width:450px){.checks{grid-template-columns:1fr}.panel{padding:14px}}
+        .checks label:nth-child(n){grid-area:auto}.checks{grid-template-columns:repeat(5,minmax(0,1fr))}.question input[type=text]{max-width:420px}.correct-small{display:block;margin-top:6px}.question-actions{justify-content:space-between}.mathwork{background:#f2f7ff;border-left:4px solid #1759a6;padding:12px;white-space:pre-line;line-height:1.8;margin-top:12px}.answer-label{margin-top:14px}.question .feedback{margin-top:16px}.question h3{margin:0 0 8px;font-size:1.07rem}.question .answer-label{display:flex;align-items:center;gap:12px}.question .answer-label input{flex:1;min-width:0}@media(max-width:700px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.checks{grid-template-columns:1fr}}
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <h1>Vectors Quiz</h1>
+            <p>A Level Computer Science · Vector operations and angles</p>
+        </header>
+        <section class="panel" id="settings">
+            <h2>Quiz settings</h2>
+            <div id="lockNotice" class="notice hidden"></div>
+            <fieldset>
+                <legend>Choose categories</legend>
+                <div id="choices" class="checks"></div>
+            </fieldset>
+            <div class="linkline">
+                <span class="hint">URL options: <strong>?types=11111&amp;n=5&amp;diff=basic</strong>. Supplied settings are locked.</span>
+                <button id="unlock" class="secondary" type="button">Unlock settings</button>
+            </div>
+            <div class="row">
+                <div>
+                    <label for="count">Number of questions (1–10)</label>
+                    <input id="count" type="number" min="1" max="10" value="5">
+                </div>
+                <div>
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty">
+                        <option value="basic">Basic</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="start">Ready?</label>
+                    <button id="start" type="button" style="width:100%;margin:0">Start quiz</button>
+                </div>
+            </div>
+            <p class="hint">Enter vector components separated by a space or comma, for example -2 2.5 or -2, 2.5. Brackets are optional. Angles are in degrees and should be rounded to 1 decimal place.</p>
+            <p id="error" class="error" role="alert"></p>
+        </section>
+        <section class="panel hidden" id="quiz">
+            <h2 id="quizTitle"></h2>
+            <div id="questions"></div>
+            <div class="linkline">
+                <button id="mark" type="button">Mark my answers</button>
+                <button id="back" class="secondary" type="button">Change settings / New quiz</button>
+            </div>
+        </section>
+        <section class="panel hidden" id="results">
+            <h2>Quiz summary</h2>
+            <p id="score" class="score"></p>
+            <p>Copy the evidence below into OneNote.</p>
+            <label for="summary">OneNote evidence</label>
+            <textarea id="summary" readonly></textarea>
+            <div>
+                <button id="copy" type="button">Copy summary</button>
+                <button id="select" class="secondary" type="button">Select summary</button>
+                <button id="again" class="secondary" type="button">Another quiz</button>
+                <button id="changeSettings" class="secondary" type="button">Change settings / New quiz</button>
+            </div>
+            <p id="copyStatus" aria-live="polite"></p>
+        </section>
+    </main>
+
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id),names=['Addition','Multiplication','Convex combination of vectors','Dot product','Angle between two vectors'];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],fmt=x=>Number(x.toFixed(4)).toString(),vstr=v=>'('+v.map(fmt).join(', ')+')',dot=(a,b)=>a[0]*b[0]+a[1]*b[1],length=a=>Math.hypot(...a),vec=(range=6,step=1)=>[ri(-range/step,range/step)*step,ri(-range/step,range/step)*step],nonzero=(range=6,step=1)=>{let v;do{v=vec(range,step)}while(length(v)===0);return v};
+let active=[],current=0,marked=false,attempt='';
+names.forEach((name,i)=>{let label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;label.append(c,document.createTextNode(name));$('choices').append(label)});
+let p=new URLSearchParams(location.search),mask=p.get('types'),n=p.get('n'),diff=p.get('diff');if(mask&&/^[01]{5}$/.test(mask))document.querySelectorAll('#choices input').forEach((x,i)=>{x.checked=mask[i]==='1';x.disabled=true});if(n&&/^\d+$/.test(n)&&+n>=1&&+n<=10){$('count').value=n;$('count').disabled=true}if(['basic','intermediate','advanced'].includes(diff)){$('difficulty').value=diff;$('difficulty').disabled=true}
+function update(){let empty=!document.querySelector('#choices input:checked');$('start').disabled=empty;$('error').textContent=empty?'Select at least one category to start the quiz.':'';let locked=[...document.querySelectorAll('#choices input')].some(x=>x.disabled)||$('count').disabled||$('difficulty').disabled;$('lockNotice').classList.toggle('hidden',!locked);$('lockNotice').textContent=locked?'URL settings are locked. Select Unlock to edit.':''}update();$('choices').addEventListener('change',update);$('unlock').onclick=()=>{document.querySelectorAll('#choices input').forEach(x=>x.disabled=false);$('count').disabled=false;$('difficulty').disabled=false;update()};
+function question(type,difficulty){let basic=difficulty==='basic',advanced=difficulty==='advanced',range=basic?4:advanced?9:6,a=nonzero(range),b=nonzero(range),answer,prompt,work,tolerance=.0011,kind='vector';
+switch(type){
+case 0:answer=a.map((x,i)=>x+b[i]);prompt=`Calculate u + v where u = ${vstr(a)} and v = ${vstr(b)}.`;work=`u + v = (${a[0]} + ${b[0]}, ${a[1]} + ${b[1]}) = ${vstr(answer)}`;break;
+case 1:{let factors=basic?[2,3,-2,-3,0.5,-0.5,1.5]:advanced?[0.25,-0.25,0.5,-0.5,0.75,-0.75,1.5,-1.5,2.5,-2.5,3,-3]:[0.5,-0.5,1.5,-1.5,2,-2,2.5,-2.5];let k=pick(factors);if(!Number.isInteger(k*2)){// choose input components divisible by 2 so quarter scaling gives halves
+ a=[2*ri(-range,range),2*ri(-range,range)];if(!length(a))a[0]=2;
+}answer=a.map(x=>x*k);prompt=`Calculate ${fmt(k)}u where u = ${vstr(a)}.`;work=`Scale each component by ${fmt(k)}: (${fmt(k)} × ${fmt(a[0])}, ${fmt(k)} × ${fmt(a[1])}) = ${vstr(answer)}.`;break}
+case 2:{let denominator=basic?2:advanced?pick([4,5,8,10]):pick([2,4,5]);let numerator=ri(0,denominator);let alpha=numerator/denominator,beta=1-alpha;answer=a.map((x,i)=>alpha*x+beta*b[i]);prompt=`Using w = αu + βv, calculate w for u = ${vstr(a)}, v = ${vstr(b)}, α = ${fmt(alpha)} and β = ${fmt(beta)}. Give components to 3 decimal places if needed.`;work=`w = ${fmt(alpha)}u + ${fmt(beta)}v\n= (${fmt(alpha)} × ${a[0]} + ${fmt(beta)} × ${b[0]}, ${fmt(alpha)} × ${a[1]} + ${fmt(beta)} × ${b[1]})\n= ${vstr(answer.map(x=>Number(x.toFixed(3))))}`;tolerance=.0011;break}
+case 3:kind='number';answer=dot(a,b);prompt=`Calculate u · v where u = ${vstr(a)} and v = ${vstr(b)}.`;work=`u · v = (${a[0]} × ${b[0]}) + (${a[1]} × ${b[1]}) = ${answer}.`;break;
+case 4:{kind='number';if(basic){a=pick([[1,0],[0,1],[1,1],[1,-1],[3,4]]);b=pick([[1,0],[0,1],[-1,0],[1,1],[4,3]])}let product=dot(a,b),m1=length(a),m2=length(b),cos=Math.max(-1,Math.min(1,product/(m1*m2)));answer=Math.acos(cos)*180/Math.PI;tolerance=.051;prompt=`Find the angle θ between u = ${vstr(a)} and v = ${vstr(b)} in degrees, to 1 decimal place. Use cos θ = (u · v) / (‖u‖ × ‖v‖).`;work=`u · v = (${a[0]} × ${b[0]}) + (${a[1]} × ${b[1]}) = ${product}\n‖u‖ = √(${fmt(a[0]*a[0])} + ${fmt(a[1]*a[1])}) = ${m1.toFixed(4)}\n‖v‖ = √(${fmt(b[0]*b[0])} + ${fmt(b[1]*b[1])}) = ${m2.toFixed(4)}\n‖u‖ × ‖v‖ = ${fmt(m1*m2)}\ncos θ = ${product} / ${fmt(m1*m2)} = ${cos.toFixed(4)}\nθ = cos⁻¹(${cos.toFixed(4)}) = ${answer.toFixed(1)}°`;break}
+}return {type,kind,answer,prompt,work,tolerance};}
+function start(){let count=Number($('count').value);if(!Number.isInteger(count)||count<1||count>10){$('error').textContent='Choose 1 to 10 questions.';return}let selected=[...document.querySelectorAll('#choices input:checked')].map(x=>+x.value);if(!selected.length)return;active=[];let used=new Set();for(let i=0;i<count;i++){let type=selected[i%selected.length],q;for(let j=0;j<100;j++){q=question(type,$('difficulty').value);if(!used.has(q.prompt)){used.add(q.prompt);break}}active.push(q)}for(let i=active.length-1;i>0;i--){let j=ri(0,i);[active[i],active[j]]=[active[j],active[i]]}current=0;marked=false;$('mark').classList.remove('hidden');attempt=new Date().toISOString();$('settings').classList.add('hidden');$('results').classList.add('hidden');$('quiz').classList.remove('hidden');show()}
+function show(){
+ $('quizTitle').textContent=`${active.length} questions · ${$('difficulty').value} difficulty`;
+ const list=document.createDocumentFragment();
+ active.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='question';box.style.marginBottom='18px';
+  const title=document.createElement('h3');title.textContent=`Question ${i+1}: ${names[q.type]}`;box.append(title);
+  const text=document.createElement('p');text.textContent=q.prompt;box.append(text);
+  const label=document.createElement('label');label.className='answer-label';label.textContent='Answer: ';
+  const input=document.createElement('input');input.type='text';input.placeholder=q.kind==='vector'?'e.g. -2 2.5':'Enter a number';input.value=q.response??'';input.disabled=marked;
+  input.addEventListener('input',()=>q.response=input.value);label.append(input);box.append(label);
+  if(marked){const fb=document.createElement('div');fb.className='feedback '+(q.ok?'right':'wrong');fb.textContent=q.ok?'✓ Correct':'✗ Incorrect';
+   const ans=document.createElement('div');ans.className='correct-small';ans.textContent='Correct answer: '+(q.kind==='vector'?vstr(q.answer.map(x=>Number(x.toFixed(3)))):q.type===4?q.answer.toFixed(1)+'°':fmt(q.answer));
+   const work=document.createElement('div');work.className='mathwork';work.textContent=q.work;box.append(fb,ans,work);
+  }list.append(box);
+ });
+ $('questions').replaceChildren(list);$('mark').textContent='Mark my answers';$('mark').classList.toggle('hidden',marked);
+}
+function check(q){let s=String(q.response??'').trim();let valid=x=>/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x);if(q.kind==='number'){s=s.replace(/°$/,'').trim();return valid(s)&&Math.abs(Number(s)-q.answer)<=q.tolerance}let parts=s.replace(/[()[\]]/g,'').split(/[,;\s]+/).filter(Boolean);return parts.length===2&&parts.every((x,i)=>valid(x)&&Math.abs(Number(x)-q.answer[i])<=q.tolerance)}
+function mark(){if(marked){$('results').scrollIntoView({block:'start'});return}marked=true;active.forEach(q=>q.ok=check(q));let score=active.filter(q=>q.ok).length;$('score').textContent=`${score} / ${active.length} marks (${Math.round(score/active.length*100)}%)`;$('summary').value=['VECTORS QUIZ','Date: '+new Date().toLocaleString('en-GB'),'Attempt: '+attempt,'Difficulty: '+$('difficulty').value,`Score: ${score}/${active.length} (${Math.round(score/active.length*100)}%)`,'',...active.map((q,i)=>`${i+1}. ${names[q.type]}: ${q.ok?'Correct':'Incorrect'}\n   Question: ${q.prompt}\n   Your answer: ${String(q.response??'').trim()||'(no answer)'}\n   Correct answer: ${q.kind==='vector'?vstr(q.answer.map(x=>Number(x.toFixed(3)))):q.type===4?q.answer.toFixed(1)+'°':fmt(q.answer)}`)].join('\n');$('results').classList.remove('hidden');show()}
+function reset(){$('quiz').classList.add('hidden');$('results').classList.add('hidden');$('settings').classList.remove('hidden');$('settings').scrollIntoView({block:'start'})}
+$('start').onclick=start;$('mark').onclick=mark;$('back').onclick=reset;$('again').onclick=start;$('changeSettings').onclick=()=>{document.querySelectorAll('#choices input').forEach(x=>{x.checked=false;x.disabled=false});$('count').disabled=false;$('difficulty').disabled=false;update();reset()};$('select').onclick=()=>{$('summary').focus();$('summary').select();$('copyStatus').textContent='Selected. Press Ctrl+C.'};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('summary').value);$('copyStatus').textContent='Copied. Paste into OneNote.'}catch{$('summary').focus();$('summary').select();$('copyStatus').textContent='Press Ctrl+C.'}};
+})();
+</script>
+</body>
+</html>
