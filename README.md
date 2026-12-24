@@ -100,7 +100,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Selection</li>
 					<li>For loops</li>
 					<li>While loops</li>
-					<li>Nested loops</li
+					<li>Nested loops</li>
 				</ul>
 				<h3><a href="/quizzes/error_detection.html">Error Detection Quiz</a></h3>
 				<ul>
