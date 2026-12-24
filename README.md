@@ -4,14 +4,20 @@ Created using copilot - a range of quizzes for pupils studying computing.
 Questions are randomly generated, so each pupil gets their own quiz - no more copying!
 
 Within each quiz there are a number of categories for the questions.
-for example.... bin to hex and hex to bin
 
-Most allow you to create direct links to set the categories to be included in the quiz, number of questions and difficulty
+You can create direct links to set the categories to be included in the quiz, number of questions and difficulty
 for example... ?types=111111&n=5&diff=basic
+
+Quiz summary at the end that pupils can copy & paste into OneNote as evidence.
+
+Some quizzes also have buttons to copy screenshots of questions to help with revision.
+
 
 ## Running it locally
 There's nothing to install. Open "index.html" directly in a browser, or serve the folder with any static file server if you prefer.
 
+
+## Further detail...
 <html>
 	<table style="padding: 40px; width: 800px">
 		<tr valign="top">
