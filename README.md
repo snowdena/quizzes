@@ -39,155 +39,144 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 			</td>
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/binary1.html">8-bit Binary Quiz 1</a></h3>
+				<ul>
+					<li>Denary to Binary</li>
+					<li>Binary to Denary</li>
+					<li>Denary to Hex</li>
+					<li>Hex to Denary</li>
+					<li>Binary to Hex</li>
+					<li>Hex to Binary</li>
+				</ul>
 				<h3><a href="/quizzes/logic1.html">Logic Quiz 1</a></h3>
+				<ul>
+					<li>Identify logic gates</li>
+					<li>Gate outputs</li>
+					<li>Complete truth tables</li>
+					<li>Evaluate Boolean expressions</li>
+					<li>Circuit to expression</li>
+					<li>Circuit truth tables</li>
+				</ul>
 				<h3><a href="/quizzes/encryption1.html">Encryption Quiz</a></h3>
+				<ul>
+					<li>Semaphore</li>
+					<li>Morse code</li>
+					<li>Pigpen</li>
+					<li>Mirror cipher</li>
+					<li>Caesar cipher</li>
+					<li>Substitution cipher</li>
+				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/binary2.html">8-bit Binary Quiz 2</a></h3>
+				<ul>
+					<li>Binary addition</li>
+					<li>Binary multiplication</li>
+					<li>Denary to two's complement</li>
+					<li>Two's complement to denary</li>
+					<li>Logical shift left</li>
+					<li>Logical shift right</li>
+				</ul>
 				<h3><a href="/quizzes/datarep.html">Graphics/Sound Quiz</a></h3>
+				<ul>
+					<li>Graphics
+					<li>Sound
+				</ul>
 				<h3><a href="/quizzes/searchsort.html">Serach/Sort Quiz</a></h3>
+				<ul>
+					<li>Linear Search</li>
+					<li>Binary Search</li>
+					<li>Bubble Sort</li>
+					<li>Merge Sort</li>
+				</ul>
 				<h3><a href="/quizzes/compression.html">Compression Quiz</a></h3>
+				<ul>
+					<li>RLE of images</li>
+					<li>RLE of text</li>
+					<li>Huffman trees </li>
+				</ul>
 				<h3><a href="/quizzes/trace_tables.html">Trace Tables Quiz</a></h3>
+				<ul>
+					<li>Sequence</li>
+					<li>Selection</li>
+					<li>For loops</li>
+					<li>While loops</li>
+					<li>Nested loops</li
+				</ul>
 				<h3><a href="/quizzes/error_detection.html">Error Detection Quiz</a></h3>
+				<ul>
+					<li>Spot the error</li>
+					<li>Parity bits</li>
+					<li>Majority voting</li>
+					<li>Check digits</li>
+					<li>Checksums</li>
+				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/binary3.html">Floating Point Quiz</a></h3>
+				<ul>
+					<li>Denary → Fixed</li>
+					<li>Fixed → Denary</li>
+					<li>Denary → 2C Fixed</li>
+					<li>2C Fixed → Denary</li>
+					<li>Denary → Float</li>
+					<li>Float → Denary</li>
+					<li>Denary → 2C Float</li>
+					<li>2C Float → Denary</li>
+					<li>Normalise 2C Float</li>
+				</ul>
 				<h3><a href="/quizzes/logic2.html">Logic Quiz 2</a></h3>
+				<ul>
+					<li>Simplify Boolean expressions</li>
+					<li>Expression truth tables</li>
+					<li>Build logic circuits</li>
+				</ul>
 				<h3><a href="/quizzes/data_structures.html">Data Structures Quiz</a></h3>
+				<ul>
+					<li>List operations</li>
+					<li>Static linear queue</li>
+					<li>Static circular queue</li>
+					<li>Dynamic queue</li>
+					<li>Priority queue</li>
+					<li>Dynamic stack</li>
+					<li>Dictionary</li>
+					<li>Hash table: modulo</li>
+					<li>Hash table: mid-square</li>
+					<li>Hash table: folding</li>
+				</ul>
 				<h3><a href="/quizzes/vectors.html">Vectors Quiz</a></h3>
+				<ul>
+					<li>Addition</li>
+					<li>Multiplication</li>
+					<li>Convex combination of vectors</li>
+					<li>Dot product</li>
+					<li>Angle between two vectors</li>
+				</ul>
 				<h3><a href="/quizzes/graphs_trees.html">Graphs & Trees Quiz</a></h3>
+				<ul>
+					<li>Complete the adjacency matrix</li>
+					<li>Complete the adjacency list</li>
+					<li>Pre-order traversal</li>
+					<li>In-order traversal</li>
+					<li>Post-order traversal</li>
+					<li>DFS trace (stack and visited)</li>
+					<li>BFS trace (queue and visited)</li>
+					<li>Dijkstra trace</li>
+				</ul>
 				<h3><a href="/quizzes/regular_languages.html">Regular Languages Quiz</a></h3>
+				<ul>
+					<li>Finite State Machines</li>
+					<li>Mealy machines</li>
+					<li>Regular Expressions</li>
+					<li>BNF</li>
+					<li>Turing machines</li>
+					<li>Sets</li>
+					<li>RPN</li>
+				</ul>
 			</td>
 		</tr>
 	</table>
 </html>
 
-
-
-
-## years 3456
-
-
-## years 789
-
-**binary 1** 
-Denary to Binary
-Binary to Denary
-Denary to Hex
-Hex to Denary
-Binary to Hex
-Hex to Binary
-
-**logic 1**
-Identify logic gates
-Gate outputs
-Complete truth tables
-Evaluate Boolean expressions
-Circuit to expression
-Circuit truth tables
-
-**encryption**
-Semaphore
-Morse code
-Pigpen
-Mirror cipher
-Caesar cipher
-Substitution cipher
-
-## GCSE
-
-**binary 2**
-Binary addition
-Binary multiplication
-Denary to two's complement
-Two's complement to denary
-Logical shift left
-Logical shift right
-
-**datarep**
-Graphics
-Sound
-
-**searchsort**
-Linear Search
-Binary Search
-Bubble Sort
-Merge Sort
-
-**compression**
-RLE of images
-RLE of text
-Huffman trees 
-
-**trace_tables**
-Sequence
-Selection
-For loops
-While loops
-Nested loops
-
-**error=detection**
-Spot the error
-Parity bits
-Majority voting
-Check digits
-Checksums
-
-## A Level
-
-**binary 3**
-Denary → Fixed
-Fixed → Denary
-Denary → 2C Fixed
-2C Fixed → Denary
-Denary → Float
-Float → Denary
-Denary → 2C Float
-2C Float → Denary
-Normalise 2C Float
-
-**logic 2**
-Simplify Boolean expressions
-Expression truth tables
-Build logic circuits
-
-**data_structures**
-List operations
-Static linear queue
-Static circular queue
-Dynamic queue
-Priority queue
-Dynamic stack
-Dictionary
-Hash table: modulo
-Hash table: mid-square
-Hash table: folding
-
-**vectors**
-Addition
-Multiplication
-Convex combination of vectors
-Dot product
-Angle between two vectors
-
-**graphs_trees**
-Complete the adjacency matrix
-Complete the adjacency list
-Pre-order traversal
-In-order traversal
-Post-order traversal
-DFS trace (stack and visited)
-BFS trace (queue and visited)
-Dijkstra trace
-
-**regular_languages**
-Finite State Machines
-Mealy machines
-Regular Expressions
-BNF
-Turing machines
-Sets
-RPN
 
 
 
