@@ -30,7 +30,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 		</tr>
 		<tr valign="top">
 			<td style="text-align: center; vertical-align: top;">
-				<h3><a href="/blockly.html">Blockly Quiz</a></h3>
+				<h3><Blockly Quiz</h3>
 				<ul>
 					<li>Sequence</li>
 					<li>IFs (Selection)</li>
@@ -38,7 +38,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
-				<h3><a href="/binary1.html">8-bit Binary Quiz 1</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/binary1.html">8-bit Binary Quiz 1</a></h3>
 				<ul>
 					<li>Denary to Binary</li>
 					<li>Binary to Denary</li>
@@ -47,7 +47,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Binary to Hex</li>
 					<li>Hex to Binary</li>
 				</ul>
-				<h3><a href="/logic1.html">Logic Quiz 1</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/logic1.html">Logic Quiz 1</a></h3>
 				<ul>
 					<li>Identify logic gates</li>
 					<li>Gate outputs</li>
@@ -56,7 +56,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Circuit to expression</li>
 					<li>Circuit truth tables</li>
 				</ul>
-				<h3><a href="/encryption1.html">Encryption Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/encryption1.html">Encryption Quiz</a></h3>
 				<ul>
 					<li>Semaphore</li>
 					<li>Morse code</li>
@@ -67,7 +67,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
-				<h3><a href="/binary2.html">8-bit Binary Quiz 2</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/binary2.html">8-bit Binary Quiz 2</a></h3>
 				<ul>
 					<li>Binary addition</li>
 					<li>Binary multiplication</li>
@@ -76,25 +76,25 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Logical shift left</li>
 					<li>Logical shift right</li>
 				</ul>
-				<h3><a href="/datarep.html">Graphics/Sound Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/datarep.html">Graphics/Sound Quiz</a></h3>
 				<ul>
 					<li>Graphics
 					<li>Sound
 				</ul>
-				<h3><a href="/searchsort.html">Serach/Sort Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/searchsort.html">Serach/Sort Quiz</a></h3>
 				<ul>
 					<li>Linear Search</li>
 					<li>Binary Search</li>
 					<li>Bubble Sort</li>
 					<li>Merge Sort</li>
 				</ul>
-				<h3><a href="/compression.html">Compression Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/compression.html">Compression Quiz</a></h3>
 				<ul>
 					<li>RLE of images</li>
 					<li>RLE of text</li>
 					<li>Huffman trees </li>
 				</ul>
-				<h3><a href="/trace_tables.html">Trace Tables Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/trace_tables.html">Trace Tables Quiz</a></h3>
 				<ul>
 					<li>Sequence</li>
 					<li>Selection</li>
@@ -102,7 +102,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>While loops</li>
 					<li>Nested loops</li>
 				</ul>
-				<h3><a href="/error_detection.html">Error Detection Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/error_detection.html">Error Detection Quiz</a></h3>
 				<ul>
 					<li>Spot the error</li>
 					<li>Parity bits</li>
@@ -112,7 +112,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
-				<h3><a href="/binary3.html">Floating Point Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/binary3.html">Floating Point Quiz</a></h3>
 				<ul>
 					<li>Denary → Fixed</li>
 					<li>Fixed → Denary</li>
@@ -124,13 +124,13 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>2C Float → Denary</li>
 					<li>Normalise 2C Float</li>
 				</ul>
-				<h3><a href="/logic2.html">Logic Quiz 2</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/logic2.html">Logic Quiz 2</a></h3>
 				<ul>
 					<li>Simplify Boolean expressions</li>
 					<li>Expression truth tables</li>
 					<li>Build logic circuits</li>
 				</ul>
-				<h3><a href="/data_structures.html">Data Structures Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/data_structures.html">Data Structures Quiz</a></h3>
 				<ul>
 					<li>List operations</li>
 					<li>Static linear queue</li>
@@ -143,7 +143,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Hash table: mid-square</li>
 					<li>Hash table: folding</li>
 				</ul>
-				<h3><a href="/vectors.html">Vectors Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/vectors.html">Vectors Quiz</a></h3>
 				<ul>
 					<li>Addition</li>
 					<li>Multiplication</li>
@@ -151,7 +151,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>Dot product</li>
 					<li>Angle between two vectors</li>
 				</ul>
-				<h3><a href="/graphs_trees.html">Graphs & Trees Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/graphs_trees.html">Graphs & Trees Quiz</a></h3>
 				<ul>
 					<li>Complete the adjacency matrix</li>
 					<li>Complete the adjacency list</li>
@@ -162,7 +162,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 					<li>BFS trace (queue and visited)</li>
 					<li>Dijkstra trace</li>
 				</ul>
-				<h3><a href="/regular_languages.html">Regular Languages Quiz</a></h3>
+				<h3><a href="https://snowdena.github.io/quizzes/regular_languages.html">Regular Languages Quiz</a></h3>
 				<ul>
 					<li>Finite State Machines</li>
 					<li>Mealy machines</li>
