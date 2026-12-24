@@ -12,6 +12,7 @@ for example... ?types=111111&n=5&diff=basic
 ## Running it locally
 There's nothing to install. Open "index.html" directly in a browser, or serve the folder with any static file server if you prefer.
 
+<html>
 	<table style="padding: 40px; width: 800px">
 		<tr>
 			<td style="text-align:center">
@@ -54,7 +55,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 			</td>
 		</tr>
 	</table>
-  
+</html>
 
 
 
