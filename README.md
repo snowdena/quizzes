@@ -30,7 +30,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 		</tr>
 		<tr valign="top">
 			<td style="text-align: center; vertical-align: top;">
-				<h3><Blockly Quiz</h3>
+				<h3><a href="https://snowdena.github.io/quizzes/blockly.html">Blockly Quiz</a></h3>
 				<ul>
 					<li>Sequence</li>
 					<li>IFs (Selection)</li>
