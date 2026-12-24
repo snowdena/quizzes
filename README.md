@@ -14,7 +14,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 
 <html>
 	<table style="padding: 40px; width: 800px">
-		<tr>
+		<tr valign="top">
 			<td style="text-align:center">
 				<h2>Years 3456</h2>
 			</td>
@@ -28,7 +28,7 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 				<h2>A Level</h2>
 			</td>
 		</tr>
-		<tr>
+		<tr valign="top">
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/blockly.html">Blockly Quiz</a></h3>
 				<ul>
