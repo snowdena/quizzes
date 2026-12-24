@@ -31,6 +31,11 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 		<tr>
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/blockly.html">Blockly Quiz</a></h3>
+				<ul>
+					<li>Sequence</li>
+					<li>IFs (Selection)</li>
+					<li>Loops (Iteration)</li>
+				</ul>
 			</td>
 			<td style="text-align: center; vertical-align: top;">
 				<h3><a href="/quizzes/binary1.html">8-bit Binary Quiz 1</a></h3>
@@ -62,10 +67,6 @@ There's nothing to install. Open "index.html" directly in a browser, or serve th
 
 ## years 3456
 
-**blocky**
-Sequence
-IFs (Selection)
-Loops (Iteration)
 
 ## years 789
 
